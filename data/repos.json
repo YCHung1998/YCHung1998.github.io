@@ -1,10 +1,17 @@
 {
-  "fetchedAt": "2026-12-12T10:18:00.763Z",
+  "fetchedAt": "2026-12-12T11:50:49.385Z",
   "unclassified": [],
-  "missing": [
-    "portal"
-  ],
+  "missing": [],
   "repos": [
+    {
+      "name": "YCHung1998.github.io",
+      "description": "Eason Hung 的單一入口網站：關於我、每日財經、專案與作品（Zola + GitHub Pages）",
+      "url": "https://github.com/YCHung1998/YCHung1998.github.io",
+      "homepage": "https://ychung1998.github.io/",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-12T11:48:57Z",
+      "fork": false
+    },
     {
       "name": "rex-files-sidecar",
       "description": "A yazi file sidebar for the Rex terminal: ctrl+b then e toggles it on the right of the tab.",
