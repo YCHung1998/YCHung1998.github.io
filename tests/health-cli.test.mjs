@@ -19,16 +19,16 @@ function siteWith(files) {
 const run = (dir) => spawnSync(process.execPath, [script], { env: { ...process.env, PORTAL_ROOT: dir + '/' }, encoding: 'utf8' });
 const fresh = new Date().toISOString();
 
-test('no data/news folder yet (pipeline not connected) → exit 0, status written, news paused', () => {
+test('no site/data/news folder yet (pipeline not connected) → exit 0, status written, news paused', () => {
   const dir = siteWith({
-    'data/sources.json': { news: { enabled: false, expected: '08:10', graceMinutes: 30 } },
-    'data/games.json': { fetchedAt: fresh, games: [] },
-    'data/repos.json': { fetchedAt: fresh, unclassified: [] },
+    'site/data/sources.json': { news: { enabled: false, expected: '08:10', graceMinutes: 30 } },
+    'site/data/games.json': { fetchedAt: fresh, games: [] },
+    'site/data/repos.json': { fetchedAt: fresh, unclassified: [] },
   });
   try {
     const r = run(dir);
     assert.equal(r.status, 0, r.stderr);
-    const s = JSON.parse(readFileSync(join(dir, 'data/status.json'), 'utf8'));
+    const s = JSON.parse(readFileSync(join(dir, 'site/data/status.json'), 'utf8'));
     assert.equal(s.sources.find((x) => x.key === 'news').state, 'paused');
     assert.deepEqual(s.problems, []);
   } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -36,13 +36,13 @@ test('no data/news folder yet (pipeline not connected) → exit 0, status writte
 
 test('a real problem → exit code 3 (the only code the workflow turns into an issue)', () => {
   const dir = siteWith({
-    'data/sources.json': { news: { enabled: true, expected: '08:10', graceMinutes: 30 } },
-    'data/games.json': { fetchedAt: fresh, games: [] },
-    'data/repos.json': { fetchedAt: fresh, unclassified: ['brand-new-repo'] },
+    'site/data/sources.json': { news: { enabled: true, expected: '08:10', graceMinutes: 30 } },
+    'site/data/games.json': { fetchedAt: fresh, games: [] },
+    'site/data/repos.json': { fetchedAt: fresh, unclassified: ['brand-new-repo'] },
   });
   try {
     const r = run(dir);
     assert.equal(r.status, 3, r.stderr);
-    assert.ok(JSON.parse(readFileSync(join(dir, 'data/status.json'), 'utf8')).problems.length > 0);
+    assert.ok(JSON.parse(readFileSync(join(dir, 'site/data/status.json'), 'utf8')).problems.length > 0);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

@@ -1,67 +1,67 @@
 # portal：Eason 的單一入口網站
 
-Zola 靜態網站（GitHub Pages），左側導覽列切換：🙋 關於我、📰 每日財經、🧩 專案與作品、🕒 系統狀態。設計決定見 [`docs/DESIGN.md`](docs/DESIGN.md)。
+https://ychung1998.github.io/ ，repo `YCHung1998/YCHung1998.github.io`（公開）。所有對外的個人網站都在這個 repo，按資料夾分開管理。設計決定見 [`docs/DESIGN.md`](docs/DESIGN.md)。
 
-## 狀態
-
-| 項目 | 狀態 |
-|---|---|
-| 網站四個分頁、導覽列自動產生、手機版 | ✅ 本機建置與截圖驗證過 |
-| 專案同步（45 個公開 repo 全部分類、12 款遊戲） | ✅ |
-| 健康檢查、系統狀態頁 | ✅（每日財經顯示 ⏸ 待接通） |
-| GitHub Actions：deploy／health／daily-news | 📝 寫好、actionlint 通過，**還沒推上 GitHub，沒跑過** |
-| 部署位置（repo 名稱、網址） | ⏸ 待 Eason 決定 |
-| 每日財經 | ⏸ 待金十 Token；目前頁面上是**測試資料**（標題有【測試】），上線前刪除 |
-
-## 結構
+## 資料夾
 
 ```
-content/            每個 .md（或子資料夾）＝導覽列一個分頁；front matter 的 extra.icon / extra.nav_weight 決定圖示和順序
-  _index.md           關於我（首頁）
-  news/               每日財經（每天一個 <date>.md，由管線產生）
-  projects.md  status.md
-templates/          Tera 2 模板（Zola 0.23）；components.html 放共用元件
-static/             style.css（約 120 行）、app.js（相對時間、深淺色、類別篩選）
-data/
-  projects.json       ✍️ 手動維護：展示分組、elsewhere、hidden
-  sources.json        ✍️ 資料來源設定（每日財經 enabled=false 直到接通）
-  news/<date>.json    每日財經的唯一資料來源（管線產生）
-  repos.json games.json status.json   腳本產生
-scripts/            sync-projects.mjs（同步 repo 與遊戲）、health.mjs（健康檢查）
-pipelines/jin10/    每日金十財經管線（見其 README 與 AGENT_TASK.md）
-tests/              node --test
+site/               入口網站（Zola 0.23 / Tera 2）→ /
+  content/            每個 .md ＝導覽列一個分頁（extra.icon / extra.nav_weight 決定圖示和順序；extra.href 可直接連到別的資料夾）
+  templates/  static/
+  data/               projects.json、sources.json 手動維護；news/、repos.json、games.json、status.json 由腳本產生
+portfolio/          完整介紹（原 profile 網站）→ /portfolio/
+  src/index.src.html  唯一內容來源；<!--@public-->…<!--@end--> 只在公開版，<!--@private:N--> 是私人段落的位置
+  assets/             樣式與互動
+  encrypted/private.html  /portfolio/private/ 發佈的檔案（StatiCrypt 加密頁；目前是「尚未開放」頁）
+  private/            私人段落原文 blocks.json（.gitignore 排除，只在本機）
+archive/2024/       2024 舊網站（去除個資後原樣封存）→ /archive/2024/
+pipelines/jin10/    每日金十財經管線 → 寫進 site/data/news/
+scripts/            build.mjs（組出整個網站）、sync-projects.mjs、health.mjs
+tests/              入口網站與整站建置測試；各子專案的測試在自己的 tests/
+.github/workflows/  deploy（推 main 就部署）、health（每天 08:45）、daily-news（待接通）
 ```
 
 ## 常用指令
 
 ```bash
-npm test            # 44 個測試，含真的跑 zola build 的煙霧測試（需要 zola）
-npm run sync        # 同步 GitHub repo 與 game-portal 遊戲 → data/
-npm run health      # 健康檢查 → data/status.json（有問題時結束碼 3）
-zola serve          # 本機預覽 http://127.0.0.1:1111
+npm test                  # 全部測試（site、portfolio、jin10），含真的組出整個網站的煙霧測試（需要 zola）
+npm run build             # 組出整個網站到 public/
+npm run serve             # 只預覽入口網站 http://127.0.0.1:1111
+npm run portfolio:preview # 本機預覽完整介紹的公開版與私人版明文（需要 portfolio/private/blocks.json）
+npm run sync              # 同步 GitHub repo 與 game-portal 遊戲 → site/data/
+npm run health            # 健康檢查 → site/data/status.json（有問題時結束碼 3）
 ```
 
 ## 新增分頁
 
-網站左下角「＋ 新增分頁」會開 GitHub 編輯器並預填範本；或在 `content/` 新增：
+網站左下角「＋ 新增分頁」會開 GitHub 編輯器並預填範本；或在 `site/content/` 新增：
 
 ```toml
 +++
 title = "閱讀清單"
 [extra]
 icon = "📚"
-nav_weight = 25   # 0 關於我、10 每日財經、30 專案、40 系統狀態、90 舊版網站
+nav_weight = 25   # 0 關於我、5 完整介紹、10 每日財經、30 專案、40 系統狀態、90 舊版網站
 +++
 ```
 
+## 完整介紹的私人版
+
+- 公開版和私人版共用 `portfolio/src/index.src.html`。私人段落原文不進這個公開 repo，放在本機 `portfolio/private/blocks.json`。
+- 私人段落改完後重新加密，再提交 `portfolio/encrypted/private.html`（密碼只在自己的終端機輸入）：
+
+  ```bash
+  read -s PROFILE_PASSWORD && export PROFILE_PASSWORD && npm run portfolio:encrypt && unset PROFILE_PASSWORD
+  ```
+
+- 加密頁的強度取決於密碼長度，建議 16 字元以上的短句；任何人都能下載加密檔離線猜密碼。
+
+## 個資防護
+
+- 測試會掃描組出來的每一頁 HTML：手機格式、任何 Email、GPA、履歷檔名都不能出現。
+- 不能寫進公開 repo 的特定字串（中文名、前公司與客戶名稱、私人版字詞）放在 `tests/private-strings.local.txt`（`.gitignore` 排除，`#` 開頭是註解），只在本機多檢查一次。
+- 舊網站：原始 repo 改名為 `YCHung1998.github.io-2024`，維持私人並封存（履歷 PDF 有手機、Email、GPA）。公開的是去除個資的副本。
+
 ## 部署
 
-- 網址：https://ychung1998.github.io/（根網址），repo：`YCHung1998/YCHung1998.github.io`（公開）。
-- 推到 `main` 就會由 `.github/workflows/deploy.yml` 測試、建置並部署（Settings → Pages 的來源是 **GitHub Actions**）。
-- 測試用的假摘要放在 `tests/fixtures/news/`，只在測試時注入，不會上線。
-
-## 舊版網站（封存）
-
-- 2024 年的舊網站原始 repo 改名為 `YCHung1998.github.io-2024`，維持私人並封存（裡面的履歷 PDF 有手機、Email、GPA）。
-- 公開的是去除個資的副本：`static/archive/2024/`（拿掉 `CV.pdf`、`CV_old.pdf`、中文名、學校信箱，加上「封存」橫幅），網址 `/archive/2024/`，導覽列「🗄️ 舊版網站」分頁連過去。
-- 測試會掃描所有產出的 HTML，確認沒有個資字串，也確認履歷 PDF 沒被發佈。
+推到 `main` 由 `.github/workflows/deploy.yml` 測試、`scripts/build.mjs` 組出 `public/` 並部署（Settings → Pages 的來源是 **GitHub Actions**）。測試用的假財經摘要放在 `tests/fixtures/news/`，只在測試時注入。

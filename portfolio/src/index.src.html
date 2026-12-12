@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--@public--><title>Eason Hung · ML Engineer</title>
+<meta name="description" content="Data-centric ML 工程師：多業態訓練資料平台、批次評估框架、即時影像事件偵測。"><!--@end-->
+<!--@private:1-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="{{BASE}}assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <a class="back" href="{{BASE}}../">← 入口網站</a>
+    <div>
+      <div class="name">Eason Hung</div>
+      <div class="role">Data-centric ML Engineer</div>
+    </div>
+    <p class="blurb">讓資料可追溯、評估可對照、系統能落地。兩年零售電腦視覺經驗，從訓練資料平台做到邊緣裝置上的即時偵測。</p>
+    <nav class="toc" aria-label="頁面章節">
+      <a href="#capabilities">能力地圖</a>
+      <a href="#experience">經歷</a>
+      <a href="#projects">專案與架構判斷</a>
+      <a href="#verticals">業態分流</a>
+      <a href="#depth">CV 技術深度</a>
+      <a href="#skills">技能</a>
+      <!--@private:2-->
+    </nav>
+    <div class="rail-foot">
+      <a href="https://github.com/YCHung1998" target="_blank" rel="noopener">GitHub · YCHung1998</a>
+      <!--@public--><a href="private/">私人版（需密碼）</a><!--@end-->
+      <!--@private:3-->
+      <button class="theme-btn" type="button" id="theme-btn">深色模式</button>
+    </div>
+  </aside>
+
+  <main>
+    <!--@private:4-->
+
+    <header class="hero">
+      <div class="eyebrow">ML Engineer · Computer Vision · 2024–2026</div>
+      <h1>專注資料與系統的 <span class="box" data-label="data-centric · 0.99">ML 工程師</span></h1>
+      <p class="lead">過去兩年在零售電腦視覺領域（自助結帳商品辨識）工作。先從零建立多客戶、多業態的訓練資料平台與批次評估框架，最後獨立交付一套在邊緣裝置上運行的即時影像事件偵測系統。</p>
+      <div class="stats">
+        <div class="stat"><b>24 個月</b><span>2024-06 → 2026-06</span></div>
+        <div class="stat"><b>約 30 家</b><span>客戶的資料由同一平台產出</span></div>
+        <div class="stat"><b>6 種以上</b><span>業態，各自一條資料流</span></div>
+        <div class="stat"><b>90.24%</b><span>事件觸發 precision 與 recall</span></div>
+      </div>
+    </header>
+
+    <!-- ============ capabilities ============ -->
+    <section id="capabilities" aria-labelledby="h-cap">
+      <div class="sec-head">
+        <span class="eyebrow">01 · Capability map</span>
+        <h2 id="h-cap">能力地圖：四層，由下往上</h2>
+      </div>
+      <dl class="scope">
+        <dt>範圍</dt><dd>一個電腦視覺產品從資料到現場的完整鏈路。</dd>
+        <dt>框架</dt><dd>下層是上層的地基：資料不可信，評估就沒意義；評估不能對照，模型改版就只能憑感覺。</dd>
+        <dt>怎麼讀</dt><dd>每一層對應下方的專案；先看這張圖，再挑有興趣的層往下展開。</dd>
+      </dl>
+      <div class="layers">
+        <div class="layer">
+          <div class="layer-no">L4</div>
+          <div><h3>架構判斷</h3><p>先定契約、通用與特例分離、便宜的先做、每一步可追溯。能說清楚每個設計為什麼這樣做、付出什麼代價。</p></div>
+        </div>
+        <div class="layer">
+          <div class="layer-no">L3</div>
+          <div><h3>視覺系統</h3><p>即時影像事件偵測：背景建模、狀態機、模型特徵比對、邊緣推論（ONNX）。</p>
+            <div class="chips"><span class="chip">YOLOv12</span><span class="chip">LBSP</span><span class="chip">ONNX</span><span class="chip">ActivityNet eval</span></div></div>
+        </div>
+        <div class="layer">
+          <div class="layer-no">L2</div>
+          <div><h3>評估與檢索</h3><p>批次評估框架：分段快取、向量檢索、溫度重評分、三層指標；評估結構與系統結構對齊。</p>
+            <div class="chips"><span class="chip">kNN retrieval</span><span class="chip">NED rescoring</span><span class="chip">Weaviate</span></div></div>
+        </div>
+        <div class="layer">
+          <div class="layer-no">L1</div>
+          <div><h3>資料系統</h3><p>多客戶、多業態的訓練資料平台；資料契約、版本管理、合成資料、錯誤回收閉環。</p>
+            <div class="chips"><span class="chip">ETL / DAG</span><span class="chip">Data contract</span><span class="chip">Synthetic data</span><span class="chip">Data flywheel</span></div></div>
+        </div>
+      </div>
+      <div class="diagram">
+        <svg viewBox="0 0 760 350" role="img" aria-label="現場犯的錯，經回收閉環流回訓練資料">
+          <defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="d-arrow" d="M0 0L10 5L0 10z"/></marker></defs>
+          <text class="d-title" x="28" y="34">現場犯的錯，經回收閉環流回訓練資料</text>
+          <g class="d-line">
+            <path d="M180 120H212" marker-end="url(#arw)"/><path d="M364 120H396" marker-end="url(#arw)"/>
+            <path d="M548 120H580" marker-end="url(#arw)"/><path d="M672 224V156" marker-end="url(#arw)"/>
+            <path d="M596 156V260H364" marker-end="url(#arw)"/><path d="M288 224V156" marker-end="url(#arw)"/>
+          </g>
+          <rect class="d-box" x="28" y="84" width="152" height="72" rx="8"/>
+          <text class="d-name" x="104" y="108" text-anchor="middle">合成資料生成</text>
+          <text class="d-text" x="104" y="126" text-anchor="middle">資料不足時補位</text>
+          <text class="d-text" x="104" y="142" text-anchor="middle">（可選步驟）</text>
+          <rect class="d-main" x="212" y="84" width="152" height="72" rx="8"/>
+          <text class="d-name" x="288" y="108" text-anchor="middle">訓練資料平台</text>
+          <text class="d-text strong" x="288" y="126" text-anchor="middle">資料契約、分段清洗</text>
+          <text class="d-text strong" x="288" y="142" text-anchor="middle">可追溯、可重跑</text>
+          <rect class="d-main" x="396" y="84" width="152" height="72" rx="8"/>
+          <text class="d-name" x="472" y="108" text-anchor="middle">模型與批次評估</text>
+          <text class="d-text strong" x="472" y="126" text-anchor="middle">多版本 × 多資料集</text>
+          <text class="d-text strong" x="472" y="142" text-anchor="middle">分段快取、三層指標</text>
+          <rect class="d-team" x="580" y="84" width="152" height="72" rx="8"/>
+          <text class="d-name" x="656" y="108" text-anchor="middle">現場服務</text>
+          <text class="d-text" x="656" y="126" text-anchor="middle">固定攝影機場景</text>
+          <text class="d-text" x="656" y="142" text-anchor="middle">例如結帳台</text>
+          <rect class="d-main" x="612" y="224" width="120" height="72" rx="8"/>
+          <text class="d-name" x="672" y="248" text-anchor="middle">即時事件偵測</text>
+          <text class="d-text strong" x="672" y="266" text-anchor="middle">決定何時觸發</text>
+          <text class="d-text strong" x="672" y="282" text-anchor="middle">後續流程</text>
+          <rect class="d-box" x="212" y="224" width="152" height="72" rx="8"/>
+          <text class="d-name" x="288" y="248" text-anchor="middle">線上錯誤回收</text>
+          <text class="d-text" x="288" y="266" text-anchor="middle">回報、週批次派工</text>
+          <text class="d-text" x="288" y="282" text-anchor="middle">標註後入庫</text>
+          <text class="d-text" x="680" y="196">觸發</text>
+          <text class="d-text" x="480" y="250" text-anchor="middle">現場回報的錯誤</text>
+          <text class="d-text" x="296" y="194">標註後回流</text>
+          <rect class="d-main" x="28" y="314" width="20" height="12" rx="3"/>
+          <text class="d-text strong" x="56" y="324">主要或獨立開發</text>
+          <rect class="d-box" x="196" y="314" width="20" height="12" rx="3"/>
+          <text class="d-text strong" x="224" y="324">共同開發</text>
+          <rect class="d-team" x="320" y="314" width="20" height="12" rx="3"/>
+          <text class="d-text strong" x="348" y="324">團隊共用平台</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============ experience ============ -->
+    <section id="experience" aria-labelledby="h-exp">
+      <div class="sec-head">
+        <span class="eyebrow">02 · Experience</span>
+        <h2 id="h-exp">經歷：三個階段</h2>
+      </div>
+      <dl class="scope">
+        <dt>範圍</dt><dd>零售電腦視覺公司（自助結帳商品辨識），2024-06 → 2026-06。</dd>
+        <dt>主線</dt><dd>從「餵模型的資料」走到「評估模型的方法」，再走到「現場跑的系統」。</dd>
+      </dl>
+      <div class="tl-grid" role="img" aria-label="階段一 2024-06 到 2024-12，階段二 2025-01 到 2025-12，階段三約 2025 年底到 2026-06">
+        <div class="tl-label">階段一</div><div class="tl-bar" style="grid-column: 2 / 9">資料平台從零到一</div>
+        <div class="tl-label">階段二</div><div class="tl-bar" style="grid-column: 9 / 21">多業態擴充、評估、閉環</div>
+        <div class="tl-label">階段三</div><div class="tl-bar alt" style="grid-column: 20 / 27">即時事件偵測</div>
+        <div></div>
+        <div class="tl-axis" style="grid-column: 2 / 9">2024-06</div>
+        <div class="tl-axis" style="grid-column: 9 / 21">2025-01</div>
+        <div class="tl-axis" style="grid-column: 21 / 27">2026-01 → 06</div>
+      </div>
+      <div class="cards">
+        <article class="card stage">
+          <span class="tag">STAGE 1 · 2024-06 → 2024-12</span>
+          <h3>從零建立訓練資料平台</h3>
+          <div class="meta"><span class="tag quiet">主要開發者</span><span>從第一個 commit 開始負責</span></div>
+          <p>各客戶的標註資料分散、格式不一，每次訓練都要手動整理。我設計分階段的資料管線，並把資料來源從舊系統遷移到資料倉儲；2024-12 全部服務線首次在新架構上跑通。</p>
+          <details>
+            <summary>做了什麼</summary>
+            <ul>
+              <li>分階段 ETL：抓取 → 共通清理 → 標註修正 → 客戶業務規則 → 切分訓練／測試集。</li>
+              <li>notebook 當成可參數化的流程節點，用 DAG 編排，設定即程式碼，資料以 parquet 加 schema 儲存。</li>
+              <li>遷移到資料倉儲（AWS Aurora），釐清兩邊 schema 差異，定義必填／選填欄位的資料契約。</li>
+            </ul>
+          </details>
+        </article>
+        <article class="card stage">
+          <span class="tag">STAGE 2 · 2025-01 → 2025-12</span>
+          <h3>多業態擴充、批次評估與資料閉環</h3>
+          <div class="meta"><span class="tag quiet">主要開發者</span><!--@private:5--></div>
+          <p>平台擴充到約 30 家客戶、6 種以上業態；從第一版寫出批次評估框架；把「線上錯誤 → 重新標註 → 下一版資料」串成閉環。</p>
+          <details>
+            <summary>做了什麼</summary>
+            <ul>
+              <li>依業態分流，各客戶的標註修正與業務規則寫成獨立節點，不影響共用流程。</li>
+              <li>資料品質：重複框、名稱不一致、人為標錯；依商品分層或依時間切分，避免資料洩漏。</li>
+              <li>版本管理：單元測試、CHANGELOG、語意化版本，平台 v1.0.3 → v1.2.0，schema 升到 v1.5。</li>
+              <li>批次評估框架（2025-07 → 09）：偵測 → 特徵 → 向量檢索 → 重評分 → 三層指標。</li>
+              <li>合成資料：修正黑邊與超出畫面，新增前景透明度、物件朝向對齊、隔間面積縮放等參數。</li>
+              <li>錯誤回收：錯誤回報網頁與排程派發器，把錯誤影像自動派去重新標註。</li>
+            </ul>
+          </details>
+        </article>
+        <article class="card stage">
+          <span class="tag">STAGE 3 · 約 2025 年底 → 2026-06</span>
+          <h3>即時影像事件偵測系統</h3>
+          <div class="meta"><span class="tag quiet">唯一負責人</span><span>從標註規範做到 demo</span></div>
+          <p>結帳台上方的固定攝影機，判斷何時完成一次有效操作以觸發後續流程，目標部署到邊緣裝置。觸發決策的 precision 與 recall 都是 90.24%。</p>
+          <details>
+            <summary>做了什麼與指標</summary>
+            <ol>
+              <li>分區塊動態偵測 + LBSP 紋理 + 背景 EMA → 穩定／不穩定狀態機 → 模型特徵或感知雜湊比對前後畫面。</li>
+              <li>YOLOv12 微調、匯出 ONNX，拆出 backbone／neck 特徵做畫面比對。</li>
+              <li>用 VIDAT2 標註時間段，定義 5 類標籤，轉成 ActivityNet 格式 ground truth。</li>
+              <li>兩階段指標分開衡量「時間定位」與「觸發決策」；評估儀表板與互動調參工具。</li>
+            </ol>
+            <div class="tbl" style="margin-top:12px">
+              <table>
+                <thead><tr><th>指標</th><th>時間定位</th><th>觸發決策</th></tr></thead>
+                <tbody>
+                  <tr><td>Precision</td><td class="num">75.00%</td><td class="num">90.24%</td></tr>
+                  <tr><td>Recall</td><td class="num">81.08%</td><td class="num">90.24%</td></tr>
+                  <tr><td>F1</td><td class="num">77.92%</td><td class="num">—</td></tr>
+                  <tr><td>mAP（ActivityNet）</td><td class="num">0.239</td><td class="num">0.200</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ projects ============ -->
+    <section id="projects" aria-labelledby="h-proj">
+      <div class="sec-head">
+        <span class="eyebrow">03 · Projects &amp; judgment</span>
+        <h2 id="h-proj">專案與架構判斷</h2>
+      </div>
+      <dl class="scope">
+        <dt>範圍</dt><dd>五個專案，各自回答一個問題。</dd>
+        <dt>框架</dt><dd>每張卡片：問題 → 核心判斷 → 關鍵決策（為什麼、代價）→ 一句話帶走。</dd>
+        <dt>怎麼讀</dt><dd>先看核心判斷；想知道細節再展開「關鍵決策」。</dd>
+      </dl>
+      <div class="cards">
+        <article class="card">
+          <div class="card-head"><h3>訓練資料平台</h3><span class="tag quiet">主要開發者</span></div>
+          <dl class="scope"><dt>問題</dt><dd>同一份資料由不同人整理結果就不同，模型分數變了說不清原因。</dd><dt>結果</dt><dd>約 30 家客戶、6 種以上業態共用同一條可追溯的管線。</dd></dl>
+          <p class="judgment">先定資料契約，再把通用規則和客戶特例拆開，讓每一步都留下可比對的中間產物。</p>
+          <details>
+            <summary>關鍵決策（7）</summary>
+            <div class="tbl wide"><table>
+              <thead><tr><th>判斷</th><th>為什麼</th><th>代價</th></tr></thead>
+              <tbody>
+                <tr><td>先定 schema，所有步驟只認這份契約</td><td>上下游守契約就能各自修改；資料來源整個遷移時，下游幾乎不用動</td><td>前期要對齊欄位定義</td></tr>
+                <tr><td>通用清洗、標註修正、客戶規則分三段</td><td>通用規則改一次全體受益；客戶特例關在自己的節點</td><td>節點變多，要命名與版本紀律</td></tr>
+                <tr><td>每段輸出都存成 parquet</td><td>任一步的影響都能用前後兩份檔案比對</td><td>佔儲存空間</td></tr>
+                <tr><td>資料科學 job 引用資料工程 job 的 id</td><td>訓練資料可追溯到哪一次抓取，實驗能重現</td><td>多一層 id 管理</td></tr>
+                <tr><td>一般樣本分層抽樣，現場資料按時間切</td><td>少數類別也有代表；避免用未來資料測過去</td><td>按時間切的分數偏低</td></tr>
+                <tr><td>新版切分延續上一版，測試集固定</td><td>新舊模型的分數才可比</td><td>新類別要另外處理</td></tr>
+                <tr><td>標錯的資料只標記不刪除</td><td>刪掉的資訊無法復原</td><td>下游要記得過濾</td></tr>
+              </tbody>
+            </table></div>
+          </details>
+          <p class="takeaway"><b>帶走一句話</b>：資料平台的價值在讓每次資料變更可追溯、可比對。</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>批次評估框架</h3><span class="tag quiet">主要作者</span></div>
+          <dl class="scope"><dt>問題</dt><dd>每次模型改版都要在多個客戶資料集上從頭重跑，比較幾個版本要等很久，結果也難對照。</dd><dt>結果</dt><dd>一份設定比較多個模型版本 × 多個資料集，只重算受影響的段落。</dd></dl>
+          <p class="judgment">評估要和資料一樣可追溯：把辨識流程拆成可快取的段落。</p>
+          <details>
+            <summary>關鍵決策（8）</summary>
+            <div class="tbl wide"><table>
+              <thead><tr><th>判斷</th><th>為什麼</th><th>代價</th></tr></thead>
+              <tbody>
+                <tr><td>拆成 support 特徵、結帳特徵、檢索、指標四段，依「模型 × 資料」命名存檔並以任務表記錄</td><td>換模型或資料只重算受影響的段，也能回查任一結果的來源</td><td>檔案多，命名要紀律</td></tr>
+                <tr><td>設定用「模型組 × 資料組 × 推論組」描述</td><td>一份設定比較多版本、多資料集</td><td>設定檔較長</td></tr>
+                <tr><td>檢索服務抽象：numpy 與向量資料庫</td><td>小規模快速驗證，大規模換實作，上層不變</td><td>兩套實作</td></tr>
+                <tr><td>重評分抽象：NED 與 top-k</td><td>鄰居距離經溫度 softmax 後按類別加總，得到可比較的類別機率</td><td>溫度要校正</td></tr>
+                <tr><td>限制每個候選類別的 support 數量</td><td>避免樣本多的品項主導投票</td><td>參數隨資料量調</td></tr>
+                <tr><td>換業態 prompt 時不重載整個模型</td><td>評估多個業態時省下載入時間</td><td>無</td></tr>
+                <tr><td>指標分影像、物件、品類三層，統計多抓與漏抓</td><td>整張結帳單全對對應使用者體驗；品類層告訴資料端該補什麼</td><td>報表較多</td></tr>
+                <tr><td>空結果、空框、影像不存在、下載逾時個別處理</td><td>大批次不會因一張壞資料整批失敗</td><td>無</td></tr>
+              </tbody>
+            </table></div>
+          </details>
+          <p class="takeaway"><b>帶走一句話</b>：能重用、能對照的評估，才撐得起頻繁的模型改版。</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>即時事件偵測</h3><span class="tag quiet">唯一作者</span></div>
+          <dl class="scope"><dt>問題</dt><dd>手經過、光線、旁人走動都會讓畫面變動，但不是有效操作；還要跑在算力有限的邊緣裝置上。</dd><dt>結果</dt><dd>觸發決策 precision 與 recall 90.24%。</dd></dl>
+          <p class="judgment">把問題從「畫面有沒有動」改寫成「變動前後的穩定畫面有沒有不同」。便宜的訊號每幀看，昂貴的模型只在關鍵時刻看一次。</p>
+          <div class="strip-bar" aria-hidden="true">
+            <span class="s-stable" style="flex:14"></span><span class="s-pass" style="flex:5"></span><span class="s-stable" style="flex:10"></span>
+            <span class="s-trig" style="flex:7"></span><span class="s-stable" style="flex:12"></span><span class="s-pass" style="flex:3"></span><span class="s-stable" style="flex:8"></span>
+          </div>
+          <div class="legend"><span><i class="s-stable"></i>穩定</span><span><i class="s-pass"></i>有變動但畫面沒變（手經過）</span><span><i class="s-trig"></i>觸發：畫面真的變了</span><span>示意</span></div>
+          <details>
+            <summary>關鍵決策（8）</summary>
+            <div class="tbl wide"><table>
+              <thead><tr><th>判斷</th><th>為什麼</th><th>代價</th></tr></thead>
+              <tbody>
+                <tr><td>串接：動態偵測每幀跑，模型只在狀態切換時跑</td><td>邊緣裝置撐不起每幀跑模型，而大部分時間畫面是穩定的</td><td>前段漏掉救不回，所以前段寧可敏感</td></tr>
+                <tr><td>狀態機加遲滯</td><td>單幀訊號會抖動；遲滯把雜訊變成乾淨的事件區間</td><td>延遲幾幀</td></tr>
+                <tr><td>比對模型中間特徵，不比對偵測框</td><td>要回答「場景有沒有變」，不是「畫面裡有什麼」</td><td>要改造模型匯出</td></tr>
+                <tr><td>背景在有動的區域降低更新率</td><td>避免停留的手或物品被當成背景</td><td>多一個參數</td></tr>
+                <tr><td>兩段式評估對應兩段式架構</td><td>分數掉了知道修前段還是後段</td><td>標註要同時標區間與觸發</td></tr>
+                <tr><td>標註 JSON 是唯一事實來源</td><td>CSV 索引可重生，不會兩份不一致</td><td>無</td></tr>
+                <tr><td>即時與批次共用同一個執行函式</td><td>離線評估才代表線上行為</td><td>重構成本</td></tr>
+                <tr><td>開不起的影片記入略過清單</td><td>靜默失敗會讓分數虛高</td><td>無</td></tr>
+              </tbody>
+            </table></div>
+          </details>
+          <p class="takeaway"><b>帶走一句話</b>：先重新定義問題，架構會自然出來；評估結構要和系統結構對齊。</p>
+        </article>
+
+        <div class="cards two">
+          <article class="card">
+            <div class="card-head"><h3>線上錯誤回收</h3><!--@public--><span class="tag quiet">共同開發</span><!--@end--><!--@private:6--></div>
+            <p class="judgment">先用最低成本的工具（回報網頁加排程）把迴圈接起來，再求聰明。</p>
+            <details>
+              <summary>關鍵決策（5）</summary>
+              <ul>
+                <li>只派尚未派發的紀錄並寫回時間：排程重跑不會重複派工。</li>
+                <li>按「週 + 服務 + 客戶」分組：任務落在標註員熟悉的範圍。</li>
+                <li>先排除回報有誤、物品被遮擋：不是模型的錯就不浪費標註人力。</li>
+                <li>回報時就填正確名稱與資料來源：標註員不用猜，也看得出錯誤集中在哪。</li>
+                <li>用排程不用訊息佇列：週批次就夠，維運成本最低。</li>
+              </ul>
+            </details>
+          </article>
+          <article class="card">
+            <div class="card-head"><h3>合成資料生成</h3><!--@public--><span class="tag quiet">共同開發</span><!--@end--><!--@private:7--></div>
+            <p class="judgment">品質出問題時，除了修程式，也回頭定義輸入素材的規格。</p>
+            <details>
+              <summary>做法</summary>
+              <ul>
+                <li>拼貼超出畫面或帶黑邊，模型會學到假特徵：修正擺放範圍，只取前景有效區域。</li>
+                <li>素材太靠近角落會被切掉：寫成規範，容器圖必須置中。</li>
+                <li>新增前景透明度、物件朝向對齊、隔間面積縮放，支援組合與隔間類商品。</li>
+              </ul>
+            </details>
+          </article>
+        </div>
+      </div>
+
+      <h3>跨專案的六個設計原則</h3>
+      <div class="principles">
+        <div class="principle"><h3>先定契約</h3><p>schema、標註 JSON、素材規範。介面清楚，兩邊才能各自改。</p></div>
+        <div class="principle"><h3>通用與特例分離</h3><p>特例關在邊界，核心保持穩定。</p></div>
+        <div class="principle"><h3>便宜的先做</h3><p>先問「多少成本就夠」，再決定工具輕重。</p></div>
+        <div class="principle"><h3>可追溯、可比對</h3><p>出問題時能指出是哪一步、哪一版。</p></div>
+        <div class="principle"><h3>評估指出該修哪裡</h3><p>分數不只說好壞，還說問題在哪。</p></div>
+        <div class="principle"><h3>失敗要大聲</h3><p>錯誤直接報、失敗有紀錄、資訊不刪除。</p></div>
+      </div>
+    </section>
+
+    <!-- ============ verticals ============ -->
+    <section id="verticals" aria-labelledby="h-vert">
+      <div class="sec-head">
+        <span class="eyebrow">04 · Data verticals</span>
+        <h2 id="h-vert">業態分流：同樣是商品辨識，資料樣態差很多</h2>
+      </div>
+      <dl class="scope">
+        <dt>範圍</dt><dd>product、food、bread、cake、tableware、sushi、udon 等業態。</dd>
+        <dt>框架</dt><dd>每個業態：資料樣態 → 關鍵挑戰 → 資料解析與合成對策。對策解決不了的，再交給模型端（見下一節）。</dd>
+      </dl>
+      <div class="cards two">
+        <article class="card"><div class="card-head"><h3>一般商品</h3><span class="code">product</span></div>
+          <p>外觀固定、相對基礎；挑戰是品項多、新品上架頻繁。</p>
+          <details><summary>對策</summary><ul><li>作為基準流程：共通清洗加依品項分層切分。</li><li>新品真實資料少時，用合成資料補位。</li></ul></details></article>
+        <article class="card"><div class="card-head"><h3>餐點</h3><span class="code">food</span></div>
+          <p>區域型菜色，每次出餐外觀與輪廓都不同；同一道菜類內差異大。</p>
+          <details><summary>對策</summary><ul><li>每家客戶獨立的標註修正與業務規則節點。</li><li>整理每道菜的代表樣本作為比對基準。</li><li>現場資料依時間切分，貼近實際出餐變化。</li></ul></details></article>
+        <article class="card"><div class="card-head"><h3>麵包</h3><span class="code">bread</span></div>
+          <p>受各分店烘焙結果影響，單品多樣性極高；同品項差很多、不同品項卻很像。</p>
+          <details><summary>對策</summary><ul><li>用特徵向量分析找出易混淆品項對與標錯樣本。</li><li>依品項分層切分，每個品項在測試集都有代表。</li><li>資料契約保留分店欄位，可按分店拆解錯誤。</li></ul></details></article>
+        <article class="card"><div class="card-head"><h3>壽司</h3><span class="code">sushi</span></div>
+          <p>多為多種商品的組合；單盤內緊密排列、彼此遮擋。</p>
+          <details><summary>對策</summary><ul><li>合成時控制擺放與遮擋：最大遮擋比例、隔間面積縮放、物件朝向對齊。</li><li>用合成資料覆蓋少見的組合。</li></ul></details></article>
+        <article class="card"><div class="card-head"><h3>烏龍麵</h3><span class="code">udon</span></div>
+          <p>品項堆疊，且有套餐等組合商品；遮擋造成高度重疊的框。</p>
+          <details><summary>對策</summary><ul><li>去重規則改為「框重疊 &gt; 0.9 且同品名才刪」，避免堆疊的不同品項被誤刪。</li><li>以此業態為起點新增結帳登錄資料流（機器預標＋人工標註）。</li></ul></details></article>
+        <article class="card"><div class="card-head"><h3>蛋糕、餐具</h3><span class="code">cake · tableware</span></div>
+          <p>各自一條資料流，沿用共通清洗，再加客戶專屬規則。</p></article>
+      </div>
+    </section>
+
+    <!-- ============ depth ============ -->
+    <section id="depth" aria-labelledby="h-depth">
+      <div class="sec-head">
+        <span class="eyebrow">05 · CV depth</span>
+        <h2 id="h-depth">CV 技術深度：從論文到問題修正</h2>
+      </div>
+      <dl class="scope">
+        <dt>範圍</dt><dd>與工作直接相關的偵測、檢索、背景建模、長尾與參數高效微調。</dd>
+        <dt>框架</dt><dd>讀論文抓三件事：哪個模組最關鍵、為什麼這樣建構、在我的問題上要怎麼改（特別是損失函數）。</dd>
+      </dl>
+      <details class="block">
+        <summary>我讀一篇論文的五個問題</summary>
+        <ol class="steps">
+          <li>它要解決前作的哪個瓶頸？</li><li>核心模組是哪一個？拿掉它還剩多少效果？</li>
+          <li>為什麼有效？背後的假設是什麼？</li><li>代價是什麼？速度、記憶體、訓練穩定度。</li>
+          <li>這個假設在我的資料上成立嗎？不成立要改哪裡？</li>
+        </ol>
+      </details>
+      <div class="cards two">
+        <article class="card"><div class="card-head"><h3>YOLOv12</h3><!--@private:8--></div>
+          <p>Area Attention 把特徵圖分區做注意力，R-ELAN 穩定大模型訓練；損失沿用 BCE + CIoU + DFL。</p>
+          <details><summary>在我們的場景</summary><p>微調後匯出 ONNX，拆出 backbone／neck 特徵做「場景有沒有變」的比對，不只用偵測輸出。</p></details></article>
+        <article class="card"><div class="card-head"><h3>DETR → D-FINE → DEIM</h3><!--@private:9--></div>
+          <p>一對一匹配免除 NMS；D-FINE 把框回歸改為分布逐層細化；DEIM 以 Dense O2O 與 MAL 加速收斂。</p>
+          <details><summary>在我們的場景</summary><p>堆疊的烏龍麵、緊密的壽司盤，一對一匹配天生避開 NMS 誤刪相鄰物件。</p></details></article>
+        <article class="card"><div class="card-head"><h3>檢索式辨識與 NED</h3><!--@private:10--></div>
+          <p>抽特徵後與代表樣本做 kNN；NED 把鄰居距離經溫度 softmax 後按類別加總成機率。</p>
+          <details><summary>在我們的場景</summary><p>新品不必重訓分類頭；在批次評估框架實作 NED／top-k 重評分，溫度依模型版本校正。</p></details></article>
+        <article class="card"><div class="card-head"><h3>LBSP／SuBSENSE</h3><!--@private:11--></div>
+          <p>比較像素與鄰域的相似關係而非絕對亮度，對光照變化穩健；SuBSENSE 依像素自適應門檻。</p>
+          <details><summary>在我們的場景</summary><p>區塊亮度差加 LBSP 紋理，背景以 EMA 更新，並在有動的區域降低更新率。</p></details></article>
+        <article class="card"><div class="card-head"><h3>ArcFace／SupCon</h3><!--@private:12--></div>
+          <p>角度空間加 margin 讓類內更緊、類間更開；SupCon 把同類樣本都當正樣本。</p>
+          <details><summary>在我們的場景</summary><p>麵包這類細粒度、類內差異大的品項；以代表樣本比對，新品不必重訓。</p></details></article>
+        <article class="card"><div class="card-head"><h3>Focal／Class-Balanced／LoRA</h3><!--@private:13--></div>
+          <p>Focal 壓低容易樣本權重，CB 依有效樣本數加權；LoRA 凍結主幹只訓練低秩增量。</p>
+          <details><summary>在我們的場景</summary><p>新品與少量品項是天生長尾；團隊已用「共用 base model ＋ 各業態 prompt」，LoRA 是每家客戶一個小 adapter 的延伸。</p></details></article>
+      </div>
+
+      <details class="block">
+        <summary>現場問題 → 模組與損失函數改良（8 個情境）</summary>
+        <!--@private:14-->
+        <div class="tbl wide"><table style="min-width:820px">
+          <thead><tr><th>現場問題</th><th>根因</th><th>改良方式</th><th>怎麼驗證</th><!--@private:15--></tr></thead>
+          <tbody>
+            <tr><td>麵包：同品項差很多，不同品項很像</td><td>交叉熵不約束類內距離</td><td>ArcFace／CosFace margin；batch 內放同品項、不同分店的樣本當正樣本對（SupCon）</td><td>類內／類間距離分布、易混淆對的 recall</td><!--@private:16--></tr>
+            <tr><td>新品與少量品項辨識差</td><td>梯度被大類主導</td><td>Focal 或 Class-Balanced 加權；logit adjustment；合成資料補少數類</td><td>尾部 recall 上升、整體不降</td><!--@private:17--></tr>
+            <tr><td>烏龍麵堆疊，相鄰物件漏抓</td><td>NMS 刪掉相鄰重疊框</td><td>資料端：去重加品名條件。模型端：Repulsion Loss，或一對一匹配的 DETR 類偵測器</td><td>擁擠子集的 recall</td><!--@private:18--></tr>
+            <tr><td>壽司、套餐組合</td><td>單一標籤無法表達「組合是單品的集合」</td><td>階層標籤（組合＋單品）multi-label BCE，加組合與單品的一致性項</td><td>組合準確率、單品漏抓率</td><!--@private:19--></tr>
+            <tr><td>分類分數高但框不準</td><td>分類與定位品質沒對齊</td><td>IoU-aware 分類目標（VFL、MAL）或 Task-Aligned 分配</td><td>AP75</td><!--@private:20--></tr>
+            <tr><td>合成與真實資料落差</td><td>模型學到貼圖邊緣等假特徵</td><td>資料端修黑邊、控制遮擋；訓練端合成樣本降權或先合成後真實</td><td>只用真實資料的測試集</td><!--@private:21--></tr>
+            <tr><td>手經過被誤判成觸發</td><td>預訓練特徵不是為「場景有沒有變」而學</td><td>孿生網路 + contrastive loss：手經過前後當正樣本對，觸發前後當負樣本對</td><td>第二段觸發 precision</td><!--@private:22--></tr>
+            <tr><td>新客戶冷啟動慢</td><td>全量微調成本高、版本多</td><td>共用主幹 + 每客戶 LoRA adapter 或各自 BN 統計</td><td>達標所需標註量</td><!--@private:23--></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </section>
+
+    <!-- ============ skills ============ -->
+    <section id="skills" aria-labelledby="h-skills">
+      <div class="sec-head">
+        <span class="eyebrow">06 · Skills</span>
+        <h2 id="h-skills">技能</h2>
+      </div>
+      <dl class="scope">
+        <dt>範圍</dt><dd>每項業界術語都能連回一個具體階段與專案。</dd>
+      </dl>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">pandas</span><span class="chip">pyarrow / parquet</span><span class="chip">SQL</span>
+        <span class="chip">AWS Aurora</span><span class="chip">AWS S3</span><span class="chip">papermill</span><span class="chip">fiddle</span>
+        <span class="chip">TensorFlow</span><span class="chip">ONNX Runtime</span><span class="chip">YOLOv12</span><span class="chip">OpenCV</span>
+        <span class="chip">Weaviate</span><span class="chip">Flask</span><span class="chip">Streamlit</span><span class="chip">PyQt6</span><span class="chip">Git</span>
+      </div>
+      <details class="block">
+        <summary>硬實力對照表（13）</summary>
+        <div class="tbl wide"><table>
+          <thead><tr><th>業界術語</th><th>具體做法</th><th>階段</th></tr></thead>
+          <tbody>
+            <tr><td>ETL、Training Data Pipeline、Data-centric AI</td><td>分階段的抓取、清理、修正、切分管線</td><td>一</td></tr>
+            <tr><td>Workflow Orchestration（DAG）、Config-as-Code</td><td>notebook 節點 + DAG 編排 + 設定即程式碼</td><td>一</td></tr>
+            <tr><td>Data Migration、Schema Design、Data Contract</td><td>遷移到 AWS Aurora，schema v1.1 → v1.5</td><td>一、二</td></tr>
+            <tr><td>Multi-tenant Data Customization、Data Quality</td><td>約 30 家客戶、6 種以上業態的分流與規則</td><td>二</td></tr>
+            <tr><td>Stratified / Temporal Split、Leakage Prevention、Dataset Versioning</td><td>依商品或時間切分、資料版本工具</td><td>二</td></tr>
+            <tr><td>Synthetic Data、Copy-Paste Augmentation</td><td>商品影像合成與貼圖參數</td><td>二</td></tr>
+            <tr><td>Human-in-the-loop、Failure Mining、Data Flywheel</td><td>錯誤回報網頁 + 排程派標</td><td>二</td></tr>
+            <tr><td>Offline Batch Evaluation、Embedding Retrieval、Score Calibration</td><td>分段快取、向量檢索、NED 溫度重評分、三層指標</td><td>二</td></tr>
+            <tr><td>Real-time Video Event Detection、Background Modeling</td><td>動態偵測 + 狀態機 + 觸發驗證</td><td>三</td></tr>
+            <tr><td>Model Fine-tuning、Edge Inference（ONNX）</td><td>YOLOv12 微調、ONNX 匯出、拆出 feature map</td><td>三</td></tr>
+            <tr><td>Evaluation Methodology Design</td><td>兩階段指標、ActivityNet mAP</td><td>三</td></tr>
+            <tr><td>Internal Tooling、Experiment Visualization</td><td>Flask 儀表板、Streamlit 調參工具</td><td>二、三</td></tr>
+            <tr><td>Software Engineering、Release Management</td><td>單元測試、flake8、CHANGELOG、語意化版本</td><td>一、二</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+      <details class="block">
+        <summary>軟實力對照表（6）</summary>
+        <div class="tbl wide"><table>
+          <thead><tr><th>業界術語</th><th>具體行為</th></tr></thead>
+          <tbody>
+            <tr><td>Problem Framing</td><td>把「免寫程式訓練」這個模糊目標，拆成儲存、轉換、設定、流程、執行五層</td></tr>
+            <tr><td>Ownership</td><td>資料平台維運 18 個月；即時偵測系統從標註規範做到 demo</td></tr>
+            <tr><td>Stakeholder Alignment</td><td>把客戶業務規則轉成可維護的程式；版本紀錄對應需求單</td></tr>
+            <tr><td>Documentation</td><td>CHANGELOG、README、標註操作指南、benchmark 簡報</td></tr>
+            <tr><td>Collaboration</td><td>feature branch 提交，經 code review 合併<!--@private:24--></td></tr>
+            <tr><td>Continuous Improvement</td><td>例行資料更新、效能優化、用評估儀表板驅動調參</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </section>
+
+    <!--@private:25-->
+
+    <footer>
+      <span>最後更新 2026-11-19</span>
+      <span>以階段與職能描述，不列公司與客戶名稱。</span>
+    </footer>
+  </main>
+</div>
+<script src="{{BASE}}assets/app.js"></script>
+</body>
+</html>

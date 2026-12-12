@@ -6,7 +6,7 @@ const lc = (s) => String(s).toLowerCase();
 
 /**
  * @param {{name: string, fork?: boolean}[]} repos   GitHub 公開 repo
- * @param {{pagesBase: string, groups: {items?: {repo?: string}[]}[], elsewhere?: string[], hidden?: string[]}} config  data/projects.json
+ * @param {{pagesBase: string, groups: {items?: {repo?: string}[]}[], elsewhere?: string[], hidden?: string[]}} config  site/data/projects.json
  * @param {{url: string}[]} games   game-portal 的 games.json；Pages 網址在裡面的 repo 視為「透過遊戲區展示」
  */
 export function classifyRepos(repos, config, games) {

@@ -29,12 +29,12 @@ jobs:
           echo "尚未接通：此步驟要由 agent 依 pipelines/jin10/AGENT_TASK.md 產生 work/<date>.digest.json" >&2
           exit 1
       - name: 發佈到網站
-        run: node pipelines/jin10/bin/daily.mjs publish --digest "pipelines/jin10/work/$(TZ=Asia/Taipei date +%F).digest.json" --out pipelines/jin10/out/ --site .
+        run: node pipelines/jin10/bin/daily.mjs publish --digest "pipelines/jin10/work/$(TZ=Asia/Taipei date +%F).digest.json" --out pipelines/jin10/out/ --site site
       - name: commit
         run: |
           git config user.name 'portal-bot'
           git config user.email 'portal-bot@users.noreply.github.com'
-          git add data/news content/news && git commit -m "news: $(TZ=Asia/Taipei date +%F) 每日財經" && git push
+          git add site/data/news site/content/news && git commit -m "news: $(TZ=Asia/Taipei date +%F) 每日財經" && git push
       - name: 失敗就開 issue
         if: failure()
         env: { GH_TOKEN: '${{ github.token }}' }

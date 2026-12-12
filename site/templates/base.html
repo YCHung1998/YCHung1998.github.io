@@ -25,7 +25,9 @@
     {%- for item in nav %}
       {%- set ip = item.path %}
       {%- set active = current_path == ip or (ip != "/" and ip in current_path) %}
-      <a class="nav-item{% if active %} active{% endif %}" href="{{ item.permalink | safe }}"{% if active %} aria-current="page"{% endif %}><span class="nav-icon">{{ item.extra.icon or "📄" }}</span><span class="nav-label">{{ item.title }}</span></a>
+      {#- extra.href：導覽項目直接連到網站裡的其他資料夾（例如完整介紹 portfolio/），不用 Zola 產生的頁面 #}
+      {%- set href = get_url(path=item.extra.href) ~ "/" if item.extra.href is defined else item.permalink %}
+      <a class="nav-item{% if active %} active{% endif %}" href="{{ href | safe }}"{% if active %} aria-current="page"{% endif %}><span class="nav-icon">{{ item.extra.icon or "📄" }}</span><span class="nav-label">{{ item.title }}</span></a>
     {%- endfor %}
     </div>
     <div class="rail-foot">

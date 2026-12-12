@@ -1,5 +1,5 @@
 // 每日健康檢查：每個資料來源「最後成功是什麼時候、有沒有逾期」。
-// 結果寫進 data/status.json，系統狀態頁直接顯示；有 problems 時 workflow 會開 issue。
+// 結果寫進 site/data/status.json，系統狀態頁直接顯示；有 problems 時 workflow 會開 issue。
 
 const TPE_MS = 8 * 3600 * 1000;
 const DAY_MS = 86400 * 1000;

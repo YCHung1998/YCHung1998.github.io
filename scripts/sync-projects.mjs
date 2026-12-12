@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// 同步專案頁資料：GitHub 公開 repo → data/repos.json；game-portal 的 games.json → data/games.json。
+// 同步專案頁資料：GitHub 公開 repo → site/data/repos.json；game-portal 的 games.json → site/data/games.json。
 // 有 GITHUB_TOKEN 就帶上（Actions 內建），沒有也能跑（未驗證身分每小時 60 次，夠用）。
 import { readFileSync, writeFileSync } from 'node:fs';
 import { classifyRepos } from './lib/classify.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
-const cfg = JSON.parse(readFileSync(`${root}data/projects.json`, 'utf8'));
+const cfg = JSON.parse(readFileSync(`${root}site/data/projects.json`, 'utf8'));
 const headers = { accept: 'application/vnd.github+json', 'user-agent': 'portal-sync' };
 if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
@@ -35,6 +35,6 @@ await Promise.all(games.map(async (g) => {
 }));
 const { unclassified, missing } = classifyRepos(repos, cfg, games);
 
-writeFileSync(`${root}data/repos.json`, JSON.stringify({ fetchedAt, unclassified, missing, repos }, null, 2) + '\n');
-writeFileSync(`${root}data/games.json`, JSON.stringify({ fetchedAt, thumbBase: cfg.gamesThumbBase, games }, null, 2) + '\n');
+writeFileSync(`${root}site/data/repos.json`, JSON.stringify({ fetchedAt, unclassified, missing, repos }, null, 2) + '\n');
+writeFileSync(`${root}site/data/games.json`, JSON.stringify({ fetchedAt, thumbBase: cfg.gamesThumbBase, games }, null, 2) + '\n');
 console.log(`repos ${repos.length}、games ${games.length}；尚未分類 ${unclassified.length}${unclassified.length ? `（${unclassified.join('、')}）` : ''}；設定裡找不到的 ${missing.length}${missing.length ? `（${missing.join('、')}）` : ''}`);

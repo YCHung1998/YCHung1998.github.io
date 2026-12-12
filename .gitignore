@@ -5,3 +5,5 @@ pipelines/jin10/out/
 node_modules/
 .DS_Store
 tests/private-strings.local.txt
+# 完整介紹的私人段落原文（只在本機；要加密發佈時才用到）
+portfolio/private/

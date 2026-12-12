@@ -1,0 +1,6 @@
+{#- 給只當連結用的導覽項目（front matter 有 extra.href）：導覽列直接連 href，這頁只是保險的轉址。 -#}
+{%- set to = get_url(path=page.extra.href) ~ "/" -%}
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>{{ page.title }}</title>
+<meta http-equiv="refresh" content="0; url={{ to | safe }}"><link rel="canonical" href="{{ to | safe }}"></head>
+<body><a href="{{ to | safe }}">{{ page.title }}</a></body></html>

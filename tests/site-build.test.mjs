@@ -1,4 +1,4 @@
-// 煙霧測試：真的跑 zola build，檢查產出的 HTML。需要 zola 在 PATH 上（CI 會先安裝）。
+// 煙霧測試：真的跑 scripts/build.mjs（Zola 入口網站＋完整介紹＋舊網站），檢查產出的 HTML。需要 zola 在 PATH 上（CI 會先安裝）。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -12,9 +12,9 @@ try { execFileSync('zola', ['--version']); } catch { hasZola = false; }
 
 function buildCopy(mutate = () => {}) {
   const dir = mkdtempSync(join(tmpdir(), 'portal-build-'));
-  for (const p of ['config.toml', 'content', 'templates', 'static', 'data']) cpSync(join(root, p), join(dir, p), { recursive: true });
-  mutate(dir);
-  execFileSync('zola', ['build', '--base-url', 'http://localhost/', '--output-dir', join(dir, 'out'), '--force'], { cwd: dir, stdio: 'pipe' });
+  for (const p of ['site', 'portfolio', 'archive', 'scripts', 'package.json']) cpSync(join(root, p), join(dir, p), { recursive: true });
+  mutate(join(dir, 'site'));
+  execFileSync(process.execPath, ['scripts/build.mjs', '--out', join(dir, 'out'), '--base-url', 'http://localhost/'], { cwd: dir, stdio: 'pipe' });
   return { dir, read: (p) => readFileSync(join(dir, 'out', p), 'utf8'), has: (p) => existsSync(join(dir, 'out', p)) };
 }
 
@@ -24,18 +24,18 @@ const withSampleNews = (d) => {
   cpSync(join(root, 'tests/fixtures/news/2026-12-12.json'), join(d, 'data/news/2026-12-12.json'));
 };
 
-const TABS = ['關於我', '每日財經', '專案與作品', '系統狀態', '舊版網站'];
+const TABS = ['關於我', '完整介紹', '每日財經', '專案與作品', '系統狀態', '舊版網站'];
 // 個資檢查：repo 是公開的，所以這裡只寫「格式」，不寫真正的號碼或名字。
 // 特定字串（例如中文名）放在 tests/private-strings.local.txt，一行一個，已被 .gitignore 排除，只在本機多檢查。
 const PRIVATE_PATTERNS = [/09\d{2}[-\s]?\d{3}[-\s]?\d{3}/, /\+886/, /[\w.+-]+@[\w-]+\.[\w.-]+/, /GPA/, /CV(_old)?\.pdf/];
 const localList = join(root, 'tests/private-strings.local.txt');
-const PRIVATE_STRINGS = existsSync(localList) ? readFileSync(localList, 'utf8').split('\n').map((x) => x.trim()).filter(Boolean) : [];
-const findPrivate = (html) => [...PRIVATE_PATTERNS.filter((re) => re.test(html)).map(String), ...PRIVATE_STRINGS.filter((x) => html.includes(x)).map(() => '(本機清單中的字串)')];
+const PRIVATE_STRINGS = existsSync(localList) ? readFileSync(localList, 'utf8').split('\n').map((x) => x.trim()).filter((x) => x && !x.startsWith('#')) : [];
+const findPrivate = (html) => [...PRIVATE_PATTERNS.filter((re) => re.test(html)).map(String), ...PRIVATE_STRINGS.filter((x) => html.toLowerCase().includes(x.toLowerCase())).map(() => '(本機清單中的字串)')];
 const htmlFiles = (dir) => readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.html'));
 
 const navLabels = (html) => [...html.matchAll(/<a class="nav-item[^"]*"[^>]*>[\s\S]*?<span class="nav-label">([^<]+)<\/span>/g)].map((m) => m[1]);
 
-test('site builds; nav lists the 5 tabs in order on every page', { skip: !hasZola }, () => {
+test('site builds; nav lists the 6 tabs in order on every page', { skip: !hasZola }, () => {
   const { dir, read } = buildCopy();
   try {
     for (const page of ['index.html', 'news/index.html', 'projects/index.html', 'status/index.html', 'archive/index.html']) {
@@ -56,7 +56,7 @@ test('no generated HTML page (archive included) contains private info', { skip: 
   const { dir, read } = buildCopy(withSampleNews);
   try {
     const files = htmlFiles(join(dir, 'out'));
-    assert.ok(files.includes(join('archive', '2024', 'index.html')), '封存版首頁要被掃到');
+    for (const f of [join('archive', '2024', 'index.html'), join('portfolio', 'index.html'), join('portfolio', 'private', 'index.html')]) assert.ok(files.includes(f), `${f} 要被掃到`);
     for (const f of files) assert.deepEqual(findPrivate(read(f)), [], `${f} 含個資`);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
@@ -110,7 +110,7 @@ test('adding one markdown file under content/ adds a tab (no template change)', 
   const { dir, read } = buildCopy((d) => writeFileSync(join(d, 'content/reading.md'),
     '+++\ntitle = "閱讀清單"\n[extra]\nicon = "📚"\nnav_weight = 25\n+++\n\n測試內容\n'));
   try {
-    assert.deepEqual(navLabels(read('index.html')), ['關於我', '每日財經', '閱讀清單', '專案與作品', '系統狀態', '舊版網站']);
+    assert.deepEqual(navLabels(read('index.html')), ['關於我', '完整介紹', '每日財經', '閱讀清單', '專案與作品', '系統狀態', '舊版網站']);
     assert.ok(read('reading/index.html').includes('測試內容'));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
@@ -121,5 +121,24 @@ test('every page has an edit link and the nav has an "add page" link to GitHub',
     const html = read('projects/index.html');
     assert.match(html, /href="https:\/\/github\.com\/[^"]+\/edit\/main\/content\/projects\.md"/);
     assert.match(html, /href="https:\/\/github\.com\/[^"]+\/new\/main\/content\?filename=/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('「完整介紹」tab links to /portfolio/, served from this repo; the private page is only the committed file', { skip: !hasZola }, () => {
+  const { dir, read, has } = buildCopy();
+  try {
+    const home = read('index.html');
+    const tab = [...home.matchAll(/<a class="nav-item[^"]*" href="([^"]+)"[^>]*><span class="nav-icon">[^<]*<\/span><span class="nav-label">完整介紹<\/span>/g)];
+    assert.equal(tab.length, 1);
+    assert.equal(new URL(tab[0][1], 'http://localhost/').pathname, '/portfolio/');
+    assert.match(read('portfolio-link/index.html'), /http-equiv="refresh" content="0; url=http:\/\/localhost\/portfolio\/"/);
+    const pf = read('portfolio/index.html');
+    assert.ok(pf.includes('id="experience"'));
+    assert.match(pf, /<a class="back" href="\.\.\/">← 入口網站<\/a>/);
+    assert.ok(has('portfolio/assets/style.css'));
+    // 私人版只發佈 repo 裡已提交的檔案（StatiCrypt 加密頁，或還沒加密前的「尚未開放」頁），絕不發佈明文。
+    const priv = read('portfolio/private/index.html');
+    assert.equal(priv, readFileSync(join(root, 'portfolio/encrypted/private.html'), 'utf8'));
+    for (const s of ['id="interview"', 'id="libraries"']) assert.ok(!priv.includes(s), `私人版明文外洩：${s}`);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

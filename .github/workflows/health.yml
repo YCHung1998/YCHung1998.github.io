@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name 'portal-bot'
           git config user.email 'portal-bot@users.noreply.github.com'
-          git add data/
+          git add site/data/
           if git diff --cached --quiet; then echo "changed=0" >> "$GITHUB_OUTPUT"; else
             git commit -m "chore(data): 每日同步與健康檢查" && git push && echo "changed=1" >> "$GITHUB_OUTPUT"; fi
       - name: 有問題就開 issue（同一天只開一次）
@@ -44,7 +44,7 @@ jobs:
           title="健康檢查：$(TZ=Asia/Taipei date +%F) 有問題"
           existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
           if [ -z "$existing" ]; then
-            node -e "const s=require('./data/status.json');console.log(s.problems.map(p=>'- '+p).join('\n'))" > body.md
+            node -e "const s=require('./site/data/status.json');console.log(s.problems.map(p=>'- '+p).join('\n'))" > body.md
             gh issue create --title "$title" --body-file body.md
           fi
   deploy:
