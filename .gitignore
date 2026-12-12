@@ -1,0 +1,7 @@
+public/
+pipelines/jin10/work/
+pipelines/jin10/out/
+.env
+node_modules/
+.DS_Store
+tests/private-strings.local.txt

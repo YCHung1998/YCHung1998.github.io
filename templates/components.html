@@ -1,0 +1,26 @@
+{#- 全站共用元件（Tera 2 的 component 會自動全域註冊，不需要 import） -#}
+{% component news_digest(d) %}
+<p class="news-meta" data-digest-date="{{ d.date }}">
+  範圍：{{ d.window.label }}（台北時間）｜更新於 <time class="ago" datetime="{{ d.generatedAt }}">{{ d.generatedAt }}</time>｜資料來源：金十數據
+</p>
+<p class="stale-banner" hidden></p>
+{%- set cats = [it.category for it in d.items] | unique %}
+<div class="chips" role="group" aria-label="依類別篩選">
+  <button type="button" class="chip on" data-filter="">全部</button>
+  {%- for c in cats %}<button type="button" class="chip" data-filter="{{ c }}">{{ c }}</button>{% endfor %}
+</div>
+<ol class="news-list">
+{%- for it in d.items %}
+  <li class="news-item" data-cat="{{ it.category }}">
+    <div class="news-head">
+      <span class="rank">{{ it.rank }}</span>
+      <h3>{{ it.title }}</h3>
+      <span class="tag">{{ it.category }}</span>
+      <span class="hhmm">{{ it.time[11:16] }}</span>
+    </div>
+    <p>{{ it.summary }}</p>
+  </li>
+{%- endfor %}
+</ol>
+<p class="fine">摘要由 AI 依金十快訊改寫，不轉貼原文，僅供參考，不構成投資建議。</p>
+{% endcomponent news_digest %}

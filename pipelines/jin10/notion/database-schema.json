@@ -1,0 +1,13 @@
+{
+  "_note": "預留：Notion「每日財經快訊」資料庫的欄位定義（尚未建立）。接通時在 Eason 指定的上層頁面底下建立，把資料庫 ID 設成 NOTION_DATABASE_ID。欄位名稱要和 src/sinks/notion.mjs 一致。",
+  "title": "每日財經快訊",
+  "parent_page": "PENDING：等 Eason 指定",
+  "properties": {
+    "名稱": { "type": "title", "example": "每日財經快訊 2026-12-12" },
+    "日期": { "type": "date", "example": "2026-12-12" },
+    "則數": { "type": "number", "example": 20 },
+    "範圍": { "type": "rich_text", "example": "2026-12-11 18:00 → 2026-12-12 08:00" },
+    "來源": { "type": "select", "options": ["jin10-mcp", "fixture"] }
+  },
+  "page_body": "每則一個 heading_3（排名＋標題）加一個 paragraph（時間｜類別｜2–3 句摘要）"
+}

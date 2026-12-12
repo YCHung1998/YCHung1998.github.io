@@ -1,0 +1,44 @@
+# 每日金十財經 Top 20（⏸ 待接通：需要 Secrets JIN10_BEARER_TOKEN，摘要步驟依 pipelines/jin10/AGENT_TASK.md）。
+# 接通後把 schedule 的註解拿掉：UTC 00:03 = 台北 08:03，GitHub 排程常晚 5–20 分鐘，大約 08:10 完成。
+name: daily-news
+on:
+  # schedule:
+  #   - cron: '3 0 * * *'
+  workflow_dispatch:
+    inputs:
+      date: { description: 'YYYY-MM-DD（台北），留空＝今天', required: false }
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm test
+      - name: 抓候選
+        env: { JIN10_BEARER_TOKEN: '${{ secrets.JIN10_BEARER_TOKEN }}', DATE: '${{ inputs.date }}' }
+        run: node pipelines/jin10/bin/daily.mjs candidates --source jin10-mcp --out pipelines/jin10/work/ ${DATE:+--date "$DATE"}
+      - name: agent 挑 Top 20 並寫摘要（待接通）
+        run: |
+          echo "尚未接通：此步驟要由 agent 依 pipelines/jin10/AGENT_TASK.md 產生 work/<date>.digest.json" >&2
+          exit 1
+      - name: 發佈到網站
+        run: node pipelines/jin10/bin/daily.mjs publish --digest "pipelines/jin10/work/$(TZ=Asia/Taipei date +%F).digest.json" --out pipelines/jin10/out/ --site .
+      - name: commit
+        run: |
+          git config user.name 'portal-bot'
+          git config user.email 'portal-bot@users.noreply.github.com'
+          git add data/news content/news && git commit -m "news: $(TZ=Asia/Taipei date +%F) 每日財經" && git push
+      - name: 失敗就開 issue
+        if: failure()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh issue create --title "每日財經失敗 $(TZ=Asia/Taipei date +%F)" --body "見 ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+  deploy:
+    needs: digest
+    uses: ./.github/workflows/deploy.yml

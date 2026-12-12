@@ -1,0 +1,37 @@
+# 建置並部署到 GitHub Pages。觸發：推到 main、手動、或被其他 workflow 呼叫（健康檢查、每日財經更新資料後）。
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }   # 被呼叫時要拿到剛 commit 的最新資料
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: 安裝 Zola 0.23.6
+        run: curl -sSL https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz | sudo tar xz -C /usr/local/bin
+      - run: npm test
+      - run: zola build
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: public }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,17 @@
+# Zola 設定。部署在根網址，repo 是 YCHung1998/YCHung1998.github.io（2026-12-12 決定）。
+base_url = "https://ychung1998.github.io"
+title = "Eason Hung"
+description = "Eason Hung 的單一入口：關於我、每日財經、專案與作品"
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+
+[markdown]
+smart_punctuation = false
+
+[extra]
+repo = "YCHung1998/YCHung1998.github.io"
+branch = "main"
+# 「＋新增分頁」預填的檔案內容（已 URL 編碼）：
+# +++ / title = "新分頁" / [extra] / icon = "📄" / nav_weight = 50 / +++ / 在這裡用 Markdown 寫內容。
+new_page_value = "%2B%2B%2B%0Atitle%20%3D%20%22%E6%96%B0%E5%88%86%E9%A0%81%22%0A%5Bextra%5D%0Aicon%20%3D%20%22%F0%9F%93%84%22%0Anav_weight%20%3D%2050%0A%2B%2B%2B%0A%0A%E5%9C%A8%E9%80%99%E8%A3%A1%E7%94%A8%20Markdown%20%E5%AF%AB%E5%85%A7%E5%AE%B9%E3%80%82%0A"

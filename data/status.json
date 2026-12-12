@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-12-12T10:18:08.029Z",
+  "sources": [
+    {
+      "key": "news",
+      "label": "📰 每日財經",
+      "expected": "每天 08:10",
+      "lastSuccess": "2026-12-12T00:10:00.000Z",
+      "state": "paused",
+      "note": "⏸ 待接通（金十 Token、Notion）"
+    },
+    {
+      "key": "games",
+      "label": "🎮 遊戲清單",
+      "expected": "每天同步",
+      "lastSuccess": "2026-12-12T10:18:00.763Z",
+      "state": "ok",
+      "note": ""
+    },
+    {
+      "key": "repos",
+      "label": "🗂 repo 分類",
+      "expected": "每天同步",
+      "lastSuccess": "2026-12-12T10:18:00.763Z",
+      "state": "ok",
+      "note": ""
+    }
+  ],
+  "problems": []
+}

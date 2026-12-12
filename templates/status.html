@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="prose">{{ page.content | safe }}</section>
+{%- set s = load_data(path="data/status.json") %}
+{%- set icon = {"ok": "✅", "paused": "⏸", "warn": "⚠️", "late": "🔴", "missing": "🔴"} %}
+<table class="status">
+  <thead><tr><th>來源</th><th>最後成功</th><th>預期</th><th>狀態</th></tr></thead>
+  <tbody>
+  {%- for r in s.sources %}
+    <tr class="state-{{ r.state }}">
+      <td>{{ r.label }}</td>
+      <td>{% if r.lastSuccess %}<time class="ago" datetime="{{ r.lastSuccess }}">{{ r.lastSuccess }}</time>{% else %}—{% endif %}</td>
+      <td>{{ r.expected }}</td>
+      <td>{{ icon[r.state] }} {{ r.note }}</td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+<p class="fine">上次健康檢查：<time class="ago" datetime="{{ s.checkedAt }}">{{ s.checkedAt }}</time></p>
+{% endblock %}

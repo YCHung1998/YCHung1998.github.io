@@ -1,0 +1,16 @@
+{
+  "_note": "合成測試資料（SYNTHETIC），不是真實新聞。格式比照金十網頁版 get_flash_list：time 為 UTC+8 的 'YYYY-MM-DD HH:mm:ss'，由新到舊。",
+  "status": 200,
+  "data": [
+    { "id": "T009", "time": "2026-12-12 08:05:00", "type": 0, "important": 1, "data": { "content": "【測試】範圍外：08:00 之後", "link": "" } },
+    { "id": "T008", "time": "2026-12-12 07:45:00", "type": 0, "important": 0, "data": { "content": "【測試】日股開盤前期貨小幅上揚", "link": "" } },
+    { "id": "T007", "time": "2026-12-12 06:30:00", "type": 1, "important": 0, "data": { "content": "廣告或非新聞（type 1 應被略過）", "link": "" } },
+    { "id": "T006", "time": "2026-12-12 03:00:00", "type": 0, "important": 1, "data": { "content": "<b>【測試】某央行維持利率不變</b><br/>聲明暗示明年可能降息", "link": "https://example.test/t006" } },
+    { "id": "T005", "time": "2026-12-11 23:30:00", "type": 0, "important": 1, "data": { "content": "【測試】美股收盤三大指數漲跌互見", "link": "" } },
+    { "id": "T004", "time": "2026-12-11 21:30:00", "type": 0, "important": 1, "data": { "content": "【測試】某國 CPI 年增率高於預期", "link": "" } },
+    { "id": "T004b", "time": "2026-12-11 21:31:00", "type": 0, "important": 0, "data": { "content": "【測試】某國 CPI 年增率高於預期", "link": "" } },
+    { "id": "T003", "time": "2026-12-11 19:10:00", "type": 0, "important": 0, "data": { "content": "【測試】國際油價盤中走低", "link": "" } },
+    { "id": "T002", "time": "2026-12-11 18:00:00", "type": 0, "important": 0, "data": { "content": "【測試】邊界起點 18:00 應納入", "link": "" } },
+    { "id": "T001", "time": "2026-12-11 17:59:00", "type": 0, "important": 1, "data": { "content": "【測試】範圍外：18:00 之前", "link": "" } }
+  ]
+}

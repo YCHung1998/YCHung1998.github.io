@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+{%- if section.pages | length == 0 %}
+<p class="empty">還沒有任何摘要。每日財經管線接通後，每天 08:10 會出現在這裡。</p>
+{%- else %}
+  {%- set d = load_data(path=section.pages[0].extra.digest) %}
+  {{<news_digest d />}}
+  <h2 class="archive-title">存檔</h2>
+  <ul class="archive">
+  {%- for p in section.pages[:30] %}<li><a href="{{ p.permalink | safe }}">{{ p.date }}</a></li>{% endfor %}
+  </ul>
+  {%- if section.pages | length > 30 %}
+  <details><summary>更早的存檔</summary>
+    <ul class="archive">{% for p in section.pages[30:] %}<li><a href="{{ p.permalink | safe }}">{{ p.date }}</a></li>{% endfor %}</ul>
+  </details>
+  {%- endif %}
+{%- endif %}
+{% endblock %}

@@ -1,0 +1,48 @@
+# 每天一次健康檢查（台北 08:45）：同步 repo 與遊戲清單 → 計算各來源狀態 → 有變動就 commit 並重新部署；有問題就開 issue。
+name: health
+on:
+  schedule:
+    - cron: '45 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: 同步專案資料
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
+        run: npm run sync
+      - name: 健康檢查
+        id: health
+        run: node scripts/health.mjs || echo "problems=1" >> "$GITHUB_OUTPUT"
+      - name: 有變動就 commit
+        id: commit
+        run: |
+          git config user.name 'portal-bot'
+          git config user.email 'portal-bot@users.noreply.github.com'
+          git add data/
+          if git diff --cached --quiet; then echo "changed=0" >> "$GITHUB_OUTPUT"; else
+            git commit -m "chore(data): 每日同步與健康檢查" && git push && echo "changed=1" >> "$GITHUB_OUTPUT"; fi
+      - name: 有問題就開 issue（同一天只開一次）
+        if: steps.health.outputs.problems == '1'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          title="健康檢查：$(TZ=Asia/Taipei date +%F) 有問題"
+          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -z "$existing" ]; then
+            node -e "const s=require('./data/status.json');console.log(s.problems.map(p=>'- '+p).join('\n'))" > body.md
+            gh issue create --title "$title" --body-file body.md
+          fi
+  deploy:
+    needs: check
+    if: needs.check.outputs.changed == '1'
+    uses: ./.github/workflows/deploy.yml

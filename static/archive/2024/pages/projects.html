@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>YiCheng</title>
+    <link rel="icon" href="./images/logo.png" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link href="../css/style.css" rel="stylesheet">
+  </head>
+  <body>
+    <div style="background:#fff8e1;border-bottom:1px solid #e0c97a;padding:8px 16px;font:14px system-ui,sans-serif;">這是 2024 年的舊版個人網站（封存，不再更新）。<a href="/">← 回到目前的入口網站</a></div>
+    <div class="navigation-container">
+      <div class="navigation-text">
+        <h3><a href="../" class="website-name"><b>Yi-Cheng Hung</b></a></h3>
+        <div class="navigation-list">
+          <a href="" style="color:#000000;">Awards</a>
+          <a href="./projects.html" style="color:#000000;"><u>Projects</u></a>
+          <a href="" style="color:#000000;">Activities</a>
+        </div>
+      </div>
+    </div>
+    <div class="website-container">
+      <h2 style="text-align:center;"><a style="color:#000000;">PROJECTS</a></h2>
+      <div class="project-container">
+        <div style="width: 20%; align-self: center;">
+          <img src="../images/crop_cam.png" width="140"; />
+        </div>
+        <div style="width: 80%;">
+          <h5><b>Crop Image Recognition</b></h5>
+          <p>
+            Jia-Wei Liao, Yen-Jia Chen, <b>Yi-Cheng Hung</b>, Jing-En Hung, and Shang-Yen Lee, <i>AI CUP</i>, 2022
+            <a href="https://github.com/YCHung1998/Crop-Recognition.git" style="color:#000000"><i class="fab fa-github"></i></a>
+            <a href="../files/crop_image_recognition_report.pdf" style="color:#000000"><i class="fa fa-file"></i></a>
+          </p>
+          <p>We tried different models, used auto-augmentation to increase dataset diversity, and trained with both CNN base models (EfficientNet) and Transformer-base models (Swin). Our experiments showed that using SGD as the optimizer led to better convergence than AdamW and higher image resolution improved training performance. The Swin model performed better on lower resolution data, while CNN base models performed better on high resolution data. We evaluated the stability and advantage of ensemble combination using TTA and ensemble on both public and private datasets. As a result, we achieved a 9th place ranking on the public dataset and an 8th place ranking on the private dataset, with scores of 0.9329 and 0.9344 respectively.</p>
+        </div>
+      </div>
+      <div class="project-container">
+        <div style="width: 20%; align-self: center;">
+          <img src="../images/stas.jpg" width="140"; />
+        </div>
+        <div style="width: 80%;">
+          <h5><b>Contour Segmentation for Spread Through Air Spaces in Lung Adenocarcinoma</b></h5>
+          <p>
+            Kuok-Tong Ng, Jia-Wei Liao, and <b>Yi-Cheng Hung</b>, <i>AI CUP</i>, 2022
+            <a href="https://github.com/YCHung1998/Spread-Through-Air-Spaces-Segmentation" style="color:#000000"><i class="fab fa-github"></i></a>
+            <a href="../files/2022_AICUP_STAS.pdf" style="color:#000000"><i class="fa fa-file-powerpoint"></i></a>
+          </p>
+          <p>Our study focused on developing a UNet-based model with a diverse backbone that addresses the issue of foreground-background imbalance in image segmentation. We employed a combination of DiceLoss and Focal Loss to enhance model performance, along with auto-augmentation to improve robustness. Furthermore, we implemented post-processing strategies to improve accuracy. Our model achieved impressive results, ranking 3rd on the public dataset and 16th on the private dataset, with scores of 0.9194 and 0.9109, respectively.</p>
+        </div>
+      </div>
+      <div class="project-container">
+        <div style="width: 20%; align-self: center;">
+          <img src="../images/robustpca_oct.png" width="140"; />
+        </div>
+        <div style="width: 80%;">
+          <h5><b>Robust PCA applied in recover image and remove moving object</b></h5>
+          <p>
+            <b>Yi-Cheng Hung</b>, Ming-Chieh Kuo, and Shu-Yuan Chen, <i>Nonlinear Eqaution and Programming Final Project</i>, 2022
+            <a href="" style="color:#000000"><i class="fab fa-github"></i></a>
+            <a href="../files/robustpca_recover_image.pdf" style="color:#000000"><i class="fa fa-file-powerpoint"></i></a>
+          </p>
+        </div>
+      </div>
+      <div class="project-container">
+        <div style="width: 20%; align-self: center;">
+          <img src="../images/ultrasound_nerve_segmentation.png" width="140"; />
+        </div>
+        <div style="width: 80%;">
+          <h5><b>Ultrasound Nerve Segmentation</b></h5>
+          <p>
+            Jia-Wei Liao, Kuok-Tong Ng, and <b>Yi-Cheng Hung</b>, <i>VRDL Final Project (Kaggle)</i>, 2021
+            <a href="https://github.com/Jia-Wei-Liao/Ultrasound_Nerve_Segmentation" style="color:#000000"><i class="fab fa-github"></i></a>
+            <a href="../files/ultrasound_nerve_segmentation_report.pdf" style="color:#000000"><i class="fa fa-file-powerpoint"></i></a>
+            <a href="https://www.youtube.com/watch?v=WTO3IVHHfkU&list=PL0kyR2GxfvqhvyAuFyLhGWa_tOHLOYWQ6&index=67"><i class="fab fa-youtube" style="color: red"></i></a></li>
+          </p>
+          <p>We present a deep learning-based approach for ultrasound nerve segmentation using the UNet architecture with the EfficientNet backbone. Two novel methods, Erosion Mask Smoothing (ELS) and adaptive Single Model Ensemble (ASME) were proposed to improve the segmentation performance. The evaluation metric used is the Dice Similarity Coefficient (DSC), and the results show that the proposed approach outperforms the baseline with a test private score of 0.7234, achieved through the use of ASME.</p>
+        </div>
+      </div>
+      <div class="project-container">
+        <div style="width: 20%; align-self: center;">
+          <img src="../images/netflix.jpeg" width="140"; />
+        </div>
+        <div style="width: 80%;">
+          <h5><b>Recommender System using Matrix Factorization</b></h5>
+          <p>
+            Jia-Wei Liao, Kuok-Tong Ng, and <b>Yi-Cheng Hung</b>, <i>Introduction to Scientific Computing Final Project</i>, 2021
+            <a href="https://github.com/Jia-Wei-Liao/Low-rank_Matrix_Approximation_for_Recommender_System" style="color:#000000"><i class="fab fa-github"></i></a>
+            <a href="../files/recommender_system_using_matrix_factorization_slides.pdf" style="color:#000000"><i class="fa fa-file-powerpoint"></i></a>
+          </p>
+        </div>
+      </div>
+      <div class="project-container">
+        <div style="width: 20%; align-self: center;">
+          <img src="../images/yelp.png" width="140"; />
+        </div>
+        <div style="width: 80%;">
+          <h5><b>Sentiment Analysis of Food Reviews on Yelp Platform</b></h5>
+          <p>
+            Jia-Wei Liao, <b>Yi-Cheng Hung</b>, and Yu-Lin Tsai, <i>Introduction to Data Science Final Project</i>, 2021
+            <a href="https://github.com/Jia-Wei-Liao/NLP_for_Yelp_Dataset" style="color:#000000"><i class="fab fa-github"></i></a>
+            <a href="../files/sentiment_analysis_of_food_reviews_on_yelp_platform.pdf" style="color:#000000"><i class="fa fa-file-powerpoint"></i></a>
+          </p>
+        </div>
+    </div>
+
+
+  </body>
+</html>

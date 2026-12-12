@@ -1,0 +1,414 @@
+{
+  "fetchedAt": "2026-12-12T10:18:00.763Z",
+  "unclassified": [],
+  "missing": [
+    "portal"
+  ],
+  "repos": [
+    {
+      "name": "rex-files-sidecar",
+      "description": "A yazi file sidebar for the Rex terminal: ctrl+b then e toggles it on the right of the tab.",
+      "url": "https://github.com/YCHung1998/rex-files-sidecar",
+      "homepage": "",
+      "language": "Lua",
+      "pushedAt": "2026-12-10T06:33:15Z",
+      "fork": false
+    },
+    {
+      "name": "portfolio",
+      "description": "Eason Hung · ML Engineer (built site only)",
+      "url": "https://github.com/YCHung1998/portfolio",
+      "homepage": "https://ychung1998.github.io/portfolio/",
+      "language": "HTML",
+      "pushedAt": "2026-11-20T01:56:22Z",
+      "fork": false
+    },
+    {
+      "name": "newsticker",
+      "description": "macOS floating financial-news ticker (Swift + Rust helper). Pluggable sources via a JSON-lines schema.",
+      "url": "https://github.com/YCHung1998/newsticker",
+      "homepage": "",
+      "language": "Swift",
+      "pushedAt": "2026-10-26T16:02:57Z",
+      "fork": false
+    },
+    {
+      "name": "tong-funding",
+      "description": "",
+      "url": "https://github.com/YCHung1998/tong-funding",
+      "homepage": "",
+      "language": "Rust",
+      "pushedAt": "2026-10-24T06:08:15Z",
+      "fork": false
+    },
+    {
+      "name": "funding-analysis",
+      "description": ".",
+      "url": "https://github.com/YCHung1998/funding-analysis",
+      "homepage": "",
+      "language": "TypeScript",
+      "pushedAt": "2026-10-04T16:54:27Z",
+      "fork": false
+    },
+    {
+      "name": "game-downstairs",
+      "description": "",
+      "url": "https://github.com/YCHung1998/game-downstairs",
+      "homepage": "https://ychung1998.github.io/game-downstairs/",
+      "language": "HTML",
+      "pushedAt": "2026-09-21T10:07:55Z",
+      "fork": false
+    },
+    {
+      "name": "game-portal",
+      "description": "",
+      "url": "https://github.com/YCHung1998/game-portal",
+      "homepage": "https://ychung1998.github.io/game-portal/",
+      "language": "CSS",
+      "pushedAt": "2026-09-17T09:33:30Z",
+      "fork": false
+    },
+    {
+      "name": "langchain",
+      "description": "The agent engineering platform.",
+      "url": "https://github.com/YCHung1998/langchain",
+      "homepage": "https://docs.langchain.com/langchain/",
+      "language": "",
+      "pushedAt": "2026-07-30T22:20:37Z",
+      "fork": true
+    },
+    {
+      "name": "sudoku-mvp",
+      "description": "Web Sudoku MVP (Haiku-built) - testbed for automated issue fixing pipeline",
+      "url": "https://github.com/YCHung1998/sudoku-mvp",
+      "homepage": "https://ychung1998.github.io/sudoku-mvp/",
+      "language": "HTML",
+      "pushedAt": "2026-07-17T08:40:14Z",
+      "fork": false
+    },
+    {
+      "name": "minesweeper",
+      "description": "",
+      "url": "https://github.com/YCHung1998/minesweeper",
+      "homepage": "https://ychung1998.github.io/minesweeper/",
+      "language": "JavaScript",
+      "pushedAt": "2026-07-10T04:04:13Z",
+      "fork": false
+    },
+    {
+      "name": "solitaire",
+      "description": "",
+      "url": "https://github.com/YCHung1998/solitaire",
+      "homepage": "https://ychung1998.github.io/solitaire/",
+      "language": "JavaScript",
+      "pushedAt": "2026-07-09T15:09:17Z",
+      "fork": false
+    },
+    {
+      "name": "othello",
+      "description": "",
+      "url": "https://github.com/YCHung1998/othello",
+      "homepage": "https://ychung1998.github.io/othello/",
+      "language": "Python",
+      "pushedAt": "2026-07-09T14:01:20Z",
+      "fork": false
+    },
+    {
+      "name": "game-2048",
+      "description": "",
+      "url": "https://github.com/YCHung1998/game-2048",
+      "homepage": "https://ychung1998.github.io/game-2048/",
+      "language": "JavaScript",
+      "pushedAt": "2026-07-09T12:52:08Z",
+      "fork": false
+    },
+    {
+      "name": "gomoku",
+      "description": "",
+      "url": "https://github.com/YCHung1998/gomoku",
+      "homepage": "https://ychung1998.github.io/gomoku/",
+      "language": "Python",
+      "pushedAt": "2026-07-09T09:36:38Z",
+      "fork": false
+    },
+    {
+      "name": "game-flappy",
+      "description": "",
+      "url": "https://github.com/YCHung1998/game-flappy",
+      "homepage": "https://ychung1998.github.io/game-flappy/",
+      "language": "Python",
+      "pushedAt": "2026-07-09T05:42:27Z",
+      "fork": false
+    },
+    {
+      "name": "game-snake",
+      "description": "",
+      "url": "https://github.com/YCHung1998/game-snake",
+      "homepage": "https://ychung1998.github.io/game-snake/",
+      "language": "JavaScript",
+      "pushedAt": "2026-07-08T13:21:26Z",
+      "fork": false
+    },
+    {
+      "name": "score-tool",
+      "description": "",
+      "url": "https://github.com/YCHung1998/score-tool",
+      "homepage": "https://ychung1998.github.io/score-tool/",
+      "language": "HTML",
+      "pushedAt": "2026-06-21T06:27:41Z",
+      "fork": false
+    },
+    {
+      "name": "explus",
+      "description": "auto-trigger process for visual in yolo model v12",
+      "url": "https://github.com/YCHung1998/explus",
+      "homepage": "",
+      "language": "Python",
+      "pushedAt": "2026-06-19T03:39:11Z",
+      "fork": false
+    },
+    {
+      "name": "solve24-game",
+      "description": "",
+      "url": "https://github.com/YCHung1998/solve24-game",
+      "homepage": "",
+      "language": "Python",
+      "pushedAt": "2026-06-16T02:25:52Z",
+      "fork": false
+    },
+    {
+      "name": "Vedanta",
+      "description": "",
+      "url": "https://github.com/YCHung1998/Vedanta",
+      "homepage": "",
+      "language": "",
+      "pushedAt": "2026-04-02T17:39:05Z",
+      "fork": true
+    },
+    {
+      "name": "claw-code",
+      "description": "The fastest repo in history to surpass 50K stars ⭐, reaching the milestone in just 2 hours after publication. Better Harness Tools that make real things done. Now writing in Rust using oh-my-codex.",
+      "url": "https://github.com/YCHung1998/claw-code",
+      "homepage": "",
+      "language": "",
+      "pushedAt": "2026-04-01T13:43:15Z",
+      "fork": true
+    },
+    {
+      "name": "mcp-server",
+      "description": "",
+      "url": "https://github.com/YCHung1998/mcp-server",
+      "homepage": "",
+      "language": "Python",
+      "pushedAt": "2026-03-02T09:12:26Z",
+      "fork": false
+    },
+    {
+      "name": "mood-web-clean",
+      "description": "人每天都有情緒且是健忘的, 隨手記錄回頭關心自己的情緒波動",
+      "url": "https://github.com/YCHung1998/mood-web-clean",
+      "homepage": "",
+      "language": "JavaScript",
+      "pushedAt": "2025-10-01T16:43:21Z",
+      "fork": false
+    },
+    {
+      "name": "gemini-cli",
+      "description": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+      "url": "https://github.com/YCHung1998/gemini-cli",
+      "homepage": "",
+      "language": "",
+      "pushedAt": "2025-07-05T05:18:12Z",
+      "fork": true
+    },
+    {
+      "name": "backend-training",
+      "description": "",
+      "url": "https://github.com/YCHung1998/backend-training",
+      "homepage": "",
+      "language": "",
+      "pushedAt": "2025-02-16T14:39:48Z",
+      "fork": true
+    },
+    {
+      "name": "Coursera",
+      "description": "About the coursera lecture record",
+      "url": "https://github.com/YCHung1998/Coursera",
+      "homepage": "",
+      "language": "",
+      "pushedAt": "2024-11-12T14:19:20Z",
+      "fork": false
+    },
+    {
+      "name": "vercel-python-app",
+      "description": "practice the vercel platform with w/o spend $$ ",
+      "url": "https://github.com/YCHung1998/vercel-python-app",
+      "homepage": "https://vercel-python-app-delta.vercel.app",
+      "language": "Python",
+      "pushedAt": "2024-03-23T10:27:22Z",
+      "fork": false
+    },
+    {
+      "name": "Line-bot-crawl",
+      "description": "我正在開發一個 Line Bot 機器人，它可以自動爬取指定頁面的網頁數據並將結果推送給用戶。透過這個機器人，用戶可以輕鬆地獲取他們感興趣的信息，無需手動進行網頁爬取操作。",
+      "url": "https://github.com/YCHung1998/Line-bot-crawl",
+      "homepage": "https://linebotcrawlfirsttest.vercel.app",
+      "language": "Python",
+      "pushedAt": "2024-03-23T10:09:52Z",
+      "fork": false
+    },
+    {
+      "name": "crawl",
+      "description": "Topic 1 :Bnext 數位時代 (取得最新新聞報導 -->分析近期話題);           Topic 2. WePet 寵物資訊平台 1-1.取得所有公立領養資訊的資料 \\n 1-2.取得領養認養的詳細資料-->分析收容所在台據點-->視覺化據點以及公開刊登於平台數 ",
+      "url": "https://github.com/YCHung1998/crawl",
+      "homepage": "",
+      "language": "Jupyter Notebook",
+      "pushedAt": "2024-03-19T15:08:54Z",
+      "fork": false
+    },
+    {
+      "name": "streamlit-cheat-sheet",
+      "description": "A cheat sheet for streamlit",
+      "url": "https://github.com/YCHung1998/streamlit-cheat-sheet",
+      "homepage": "",
+      "language": "Python",
+      "pushedAt": "2024-03-19T03:49:38Z",
+      "fork": true
+    },
+    {
+      "name": "Object-Detection",
+      "description": "",
+      "url": "https://github.com/YCHung1998/Object-Detection",
+      "homepage": "",
+      "language": "Python",
+      "pushedAt": "2024-02-21T16:55:45Z",
+      "fork": false
+    },
+    {
+      "name": "furever",
+      "description": "fureber app",
+      "url": "https://github.com/YCHung1998/furever",
+      "homepage": "",
+      "language": "",
+      "pushedAt": "2024-01-31T17:04:50Z",
+      "fork": false
+    },
+    {
+      "name": "Audio_Classification",
+      "description": "AI CUP 2023, Audio Classification (1/371)",
+      "url": "https://github.com/YCHung1998/Audio_Classification",
+      "homepage": "",
+      "language": "",
+      "pushedAt": "2023-09-03T10:34:13Z",
+      "fork": true
+    },
+    {
+      "name": "dockerfile-record",
+      "description": "make the brain tumor segmentation docker image",
+      "url": "https://github.com/YCHung1998/dockerfile-record",
+      "homepage": "",
+      "language": "",
+      "pushedAt": "2023-04-10T04:23:25Z",
+      "fork": false
+    },
+    {
+      "name": "Crop-Recognition",
+      "description": "2022 AI CUP Fall Competition",
+      "url": "https://github.com/YCHung1998/Crop-Recognition",
+      "homepage": "",
+      "language": "Python",
+      "pushedAt": "2023-03-02T08:52:52Z",
+      "fork": true
+    },
+    {
+      "name": "DataMining",
+      "description": "NYCU course  IIM5237 Data Mining Research & Practice",
+      "url": "https://github.com/YCHung1998/DataMining",
+      "homepage": "",
+      "language": "Jupyter Notebook",
+      "pushedAt": "2023-03-02T06:03:21Z",
+      "fork": false
+    },
+    {
+      "name": "Applied-Computer-Vision",
+      "description": "111-1 Course assignment record",
+      "url": "https://github.com/YCHung1998/Applied-Computer-Vision",
+      "homepage": "",
+      "language": "Jupyter Notebook",
+      "pushedAt": "2022-12-15T16:55:53Z",
+      "fork": false
+    },
+    {
+      "name": "Ultrasound_Nerve_Segmentation",
+      "description": "VRDL Final Project for semantic segmentation that goal is to segment Brachial Plexus from ultrasound images ",
+      "url": "https://github.com/YCHung1998/Ultrasound_Nerve_Segmentation",
+      "homepage": "",
+      "language": "Python",
+      "pushedAt": "2022-11-05T18:23:08Z",
+      "fork": true
+    },
+    {
+      "name": "Spread-Through-Air-Spaces-Segmentation",
+      "description": "AI cup competiion in 2022, STAS segmentation",
+      "url": "https://github.com/YCHung1998/Spread-Through-Air-Spaces-Segmentation",
+      "homepage": "",
+      "language": "Python",
+      "pushedAt": "2022-11-05T18:09:24Z",
+      "fork": true
+    },
+    {
+      "name": "Introduction-to-Data-Science",
+      "description": "NLP for Yelp dataset",
+      "url": "https://github.com/YCHung1998/Introduction-to-Data-Science",
+      "homepage": "",
+      "language": "",
+      "pushedAt": "2022-10-11T12:33:24Z",
+      "fork": false
+    },
+    {
+      "name": "Robust-PCA",
+      "description": "",
+      "url": "https://github.com/YCHung1998/Robust-PCA",
+      "homepage": "",
+      "language": "",
+      "pushedAt": "2022-09-23T04:10:35Z",
+      "fork": false
+    },
+    {
+      "name": "Image-Super-Resolution",
+      "description": "VRDL",
+      "url": "https://github.com/YCHung1998/Image-Super-Resolution",
+      "homepage": "",
+      "language": "Python",
+      "pushedAt": "2022-09-18T12:27:27Z",
+      "fork": false
+    },
+    {
+      "name": "Instance-Segmentaion",
+      "description": "VRDL assignment for instance segmentation",
+      "url": "https://github.com/YCHung1998/Instance-Segmentaion",
+      "homepage": "",
+      "language": "Python",
+      "pushedAt": "2022-09-18T12:24:16Z",
+      "fork": false
+    },
+    {
+      "name": "Birds_Classification",
+      "description": "Selected Topics in Visual Recognition using Deep Learning",
+      "url": "https://github.com/YCHung1998/Birds_Classification",
+      "homepage": "",
+      "language": "Python",
+      "pushedAt": "2022-09-18T12:17:13Z",
+      "fork": false
+    },
+    {
+      "name": "Image-Processing",
+      "description": "Image Processing ",
+      "url": "https://github.com/YCHung1998/Image-Processing",
+      "homepage": "",
+      "language": "MATLAB",
+      "pushedAt": "2022-09-18T12:10:17Z",
+      "fork": false
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "news": { "enabled": false, "expected": "08:10", "graceMinutes": 30 }
+}

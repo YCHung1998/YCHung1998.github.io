@@ -1,0 +1,14 @@
+{
+  "name": "portal",
+  "private": true,
+  "type": "module",
+  "description": "Eason 的單一入口網站（Zola 靜態網站）＋每日金十財經管線",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\" \"pipelines/jin10/tests/*.test.mjs\"",
+    "sync": "node scripts/sync-projects.mjs",
+    "health": "node scripts/health.mjs",
+    "serve": "zola serve",
+    "build": "zola build"
+  },
+  "engines": { "node": ">=20" }
+}

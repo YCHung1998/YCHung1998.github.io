@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% if page %}{{ page.title }}{% elif section %}{{ section.title }}{% endif %} · {{ config.title }}{% endblock %}</title>
+  <meta name="description" content="{{ config.description }}">
+  <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || '';</script>
+</head>
+<body>
+{#- 導覽列：根目錄下每個「頁面」和「子資料夾」都是一個分頁，依 extra.nav_weight 排序。
+    新增分頁 = 在 content/ 放一個 .md 檔，不用改這裡。 -#}
+{%- set root = get_section(path="_index.md") -%}
+{%- set subs = [get_section(path=x, metadata_only=true) for x in root.subsections] -%}
+{%- set items = [root, ...subs, ...root.pages] -%}
+{%- set weighted = [x for x in items if x.extra.nav_weight is defined] | sort(attribute="extra.nav_weight") -%}
+{%- set unweighted = [x for x in items if x.extra.nav_weight is not defined] -%}
+{%- set nav = [...weighted, ...unweighted] -%}
+{%- set rel = page.relative_path if page else (section.relative_path if section else "") -%}
+<div class="shell">
+  <nav class="rail" aria-label="分頁">
+    <a class="brand" href="{{ config.base_url | safe }}/">{{ config.title }}</a>
+    <div class="nav">
+    {%- for item in nav %}
+      {%- set ip = item.path %}
+      {%- set active = current_path == ip or (ip != "/" and ip in current_path) %}
+      <a class="nav-item{% if active %} active{% endif %}" href="{{ item.permalink | safe }}"{% if active %} aria-current="page"{% endif %}><span class="nav-icon">{{ item.extra.icon or "📄" }}</span><span class="nav-label">{{ item.title }}</span></a>
+    {%- endfor %}
+    </div>
+    <div class="rail-foot">
+      <a class="add-page" href="https://github.com/{{ config.extra.repo }}/new/{{ config.extra.branch }}/content?filename=new-page.md&value={{ config.extra.new_page_value }}" title="在 GitHub 新增一個 Markdown 檔，存檔後約 1 分鐘出現在導覽列">＋ 新增分頁</a>
+      <button class="theme-toggle" type="button" title="切換深淺色">◐</button>
+      {%- set built = now(utc=true) %}
+      <p class="built">全站更新於<br><time class="ago" datetime="{{ built | date(format='%Y-%m-%dT%H:%M:%SZ') }}">{{ built | date(format='%m/%d %H:%M', timezone='Asia/Taipei') }}</time></p>
+    </div>
+  </nav>
+  <main class="main">
+    <header class="page-head">
+      <h1>{% block heading %}{% if page %}{{ page.title }}{% elif section %}{{ section.title }}{% endif %}{% endblock %}</h1>
+      {%- if rel %}<a class="edit" href="https://github.com/{{ config.extra.repo }}/edit/{{ config.extra.branch }}/content/{{ rel }}">✏️ 編輯這頁</a>{% endif %}
+    </header>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<script src="{{ get_url(path='app.js', cachebust=true) }}" defer></script>
+</body>
+</html>
