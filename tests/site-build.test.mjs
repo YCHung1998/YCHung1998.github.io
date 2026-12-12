@@ -69,6 +69,8 @@ test('archive tab links to the 2024 site, which is served without the CV files',
     const old = read('archive/2024/index.html');
     assert.ok(old.includes('Yi-Cheng Hung'));
     assert.ok(old.includes('封存'), '舊網站要標示為封存版');
+    // 舊網站頂端有 position:fixed 的導覽列，橫幅放頂端會被蓋住（截圖時發現），所以固定在底部。
+    assert.match(old, /class="archive-banner" style="position:fixed;left:0;right:0;bottom:0;/);
     assert.ok(read('archive/2024/pages/projects.html').includes('Projects'));
     assert.ok(has('archive/2024/css/style.css'));
     assert.ok(has('archive/2024/files/2022_AICUP_STAS.pdf'));
