@@ -10,9 +10,13 @@
     "serve": "zola --root site serve",
     "build": "node scripts/build.mjs",
     "portfolio:preview": "node portfolio/build.mjs preview",
-    "portfolio:encrypt": "node portfolio/build.mjs encrypt"
+    "portfolio:encrypt": "node portfolio/build.mjs encrypt",
+    "portfolio:unlock": "node portfolio/build.mjs unlock"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "staticrypt": "3.5.4"
   }
 }

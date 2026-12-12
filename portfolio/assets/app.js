@@ -35,7 +35,7 @@
     Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
 
-  // Copy buttons (private page interview scripts).
+  // Copy buttons.
   document.querySelectorAll('.copy').forEach(function (b) {
     b.addEventListener('click', function () {
       var el = document.getElementById(b.dataset.target);

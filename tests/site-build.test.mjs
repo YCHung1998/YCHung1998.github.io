@@ -12,7 +12,8 @@ try { execFileSync('zola', ['--version']); } catch { hasZola = false; }
 
 function buildCopy(mutate = () => {}) {
   const dir = mkdtempSync(join(tmpdir(), 'portal-build-'));
-  for (const p of ['site', 'portfolio', 'archive', 'scripts', 'package.json']) cpSync(join(root, p), join(dir, p), { recursive: true });
+  // portfolio/private/（本機明文）不複製：建置本來就不該用到它。
+  for (const p of ['site', 'portfolio', 'archive', 'scripts', 'package.json']) cpSync(join(root, p), join(dir, p), { recursive: true, filter: (s) => !s.startsWith(join(root, 'portfolio/private')) });
   mutate(join(dir, 'site'));
   execFileSync(process.execPath, ['scripts/build.mjs', '--out', join(dir, 'out'), '--base-url', 'http://localhost/'], { cwd: dir, stdio: 'pipe' });
   return { dir, read: (p) => readFileSync(join(dir, 'out', p), 'utf8'), has: (p) => existsSync(join(dir, 'out', p)) };
@@ -139,6 +140,6 @@ test('「完整介紹」tab links to /portfolio/, served from this repo; the pri
     // 私人版只發佈 repo 裡已提交的檔案（StatiCrypt 加密頁，或還沒加密前的「尚未開放」頁），絕不發佈明文。
     const priv = read('portfolio/private/index.html');
     assert.equal(priv, readFileSync(join(root, 'portfolio/encrypted/private.html'), 'utf8'));
-    for (const s of ['id="interview"', 'id="libraries"']) assert.ok(!priv.includes(s), `私人版明文外洩：${s}`);
+    assert.ok(!priv.includes('<!--block:'), '私人版明文外洩');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
