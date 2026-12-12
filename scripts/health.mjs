@@ -3,10 +3,13 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { computeStatus } from './lib/health.mjs';
 
-const root = new URL('..', import.meta.url).pathname;
+// PORTAL_ROOT 只給測試用（在暫存資料夾跑）；平常就是 repo 根目錄。
+const root = process.env.PORTAL_ROOT ?? new URL('..', import.meta.url).pathname;
 const read = (p, fallback) => (existsSync(root + p) ? JSON.parse(readFileSync(root + p, 'utf8')) : fallback);
 
-const digests = readdirSync(`${root}data/news`).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
+// 金十管線還沒接通前 data/news/ 不存在（git 不追蹤空資料夾），視為沒有摘要。
+const newsDir = `${root}data/news`;
+const digests = (existsSync(newsDir) ? readdirSync(newsDir) : []).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
 const latest = digests.length ? read(`data/news/${digests.at(-1)}`) : null;
 
 const status = computeStatus({

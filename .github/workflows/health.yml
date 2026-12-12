@@ -23,7 +23,12 @@ jobs:
         run: npm run sync
       - name: 健康檢查
         id: health
-        run: node scripts/health.mjs || echo "problems=1" >> "$GITHUB_OUTPUT"
+        # 結束碼 3＝檢查到問題（開 issue、照常部署）；其他非零＝腳本本身壞了，讓 job 失敗，GitHub 會寄失敗通知。
+        run: |
+          set +e
+          node scripts/health.mjs
+          code=$?
+          if [ "$code" = 3 ]; then echo "problems=1" >> "$GITHUB_OUTPUT"; elif [ "$code" != 0 ]; then exit "$code"; fi
       - name: 有變動就 commit
         id: commit
         run: |
