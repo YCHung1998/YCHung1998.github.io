@@ -1,15 +1,26 @@
 {
-  "fetchedAt": "2026-12-12T11:52:43.634Z",
-  "unclassified": [],
+  "fetchedAt": "2026-12-13T13:53:02.135Z",
+  "unclassified": [
+    "etf-premium-alert-bot"
+  ],
   "missing": [],
   "repos": [
+    {
+      "name": "etf-premium-alert-bot",
+      "description": "",
+      "url": "https://github.com/YCHung1998/etf-premium-alert-bot",
+      "homepage": "",
+      "language": "Python",
+      "pushedAt": "2026-12-13T11:55:34Z",
+      "fork": false
+    },
     {
       "name": "YCHung1998.github.io",
       "description": "Eason Hung 的單一入口網站：關於我、每日財經、專案與作品（Zola + GitHub Pages）",
       "url": "https://github.com/YCHung1998/YCHung1998.github.io",
       "homepage": "https://ychung1998.github.io/",
       "language": "JavaScript",
-      "pushedAt": "2026-12-12T11:52:32Z",
+      "pushedAt": "2026-12-12T13:41:02Z",
       "fork": false
     },
     {
@@ -23,9 +34,9 @@
     },
     {
       "name": "portfolio",
-      "description": "Eason Hung · ML Engineer (built site only)",
+      "description": "已整合進 YCHung1998/YCHung1998.github.io 的 portfolio/（網址不變：https://ychung1998.github.io/portfolio/）。此 repo 封存。",
       "url": "https://github.com/YCHung1998/portfolio",
-      "homepage": "https://ychung1998.github.io/portfolio/",
+      "homepage": "",
       "language": "HTML",
       "pushedAt": "2026-11-20T01:56:22Z",
       "fork": false
