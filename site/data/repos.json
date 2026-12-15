@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-14T14:55:16.841Z",
+  "fetchedAt": "2026-12-15T19:51:01.058Z",
   "unclassified": [
     "etf-premium-alert-bot"
   ],
   "missing": [],
   "repos": [
+    {
+      "name": "YCHung1998.github.io",
+      "description": "Eason Hung 的單一入口網站：關於我、每日財經、專案與作品（Zola + GitHub Pages）",
+      "url": "https://github.com/YCHung1998/YCHung1998.github.io",
+      "homepage": "https://ychung1998.github.io/",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-14T14:55:18Z",
+      "fork": false
+    },
     {
       "name": "etf-premium-alert-bot",
       "description": "",
@@ -12,15 +21,6 @@
       "homepage": "",
       "language": "Python",
       "pushedAt": "2026-12-14T01:08:39Z",
-      "fork": false
-    },
-    {
-      "name": "YCHung1998.github.io",
-      "description": "Eason Hung 的單一入口網站：關於我、每日財經、專案與作品（Zola + GitHub Pages）",
-      "url": "https://github.com/YCHung1998/YCHung1998.github.io",
-      "homepage": "https://ychung1998.github.io/",
-      "language": "JavaScript",
-      "pushedAt": "2026-12-13T13:53:04Z",
       "fork": false
     },
     {
