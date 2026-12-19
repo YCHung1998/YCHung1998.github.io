@@ -87,8 +87,9 @@
           "tags": [
             "PyTorch"
           ],
-          "image": "projects-img/stas-segmentation.svg",
-          "alt": "示意圖：病理切片上標出 STAS 區域輪廓與分割遮罩"
+          "image": "projects-img/stas-segmentation.jpg",
+          "alt": "報告圖：病理切片原圖與模型預測的 STAS 分割遮罩",
+          "figure": true
         },
         {
           "repo": "Crop-Recognition",
@@ -126,8 +127,9 @@
             "PyTorch",
             "影像分類"
           ],
-          "image": "projects-img/birds.svg",
-          "alt": "示意圖：一張鳥類影像經模型輸出 200 種類別的機率"
+          "image": "projects-img/birds-gridmask.jpg",
+          "alt": "報告圖：GridMask 資料增強的遮罩參數與套用在鳥類影像上的效果",
+          "figure": true
         },
         {
           "repo": "Object-Detection",
@@ -160,7 +162,7 @@
             "超解析度"
           ],
           "image": "projects-img/super-resolution.jpg",
-          "alt": "作業說明圖：縮小 3 倍的低解析度影像與原始高解析度影像對照",
+          "alt": "作業說明圖：縮小 3 倍的低解析度影像（左）與原始高解析度影像（右）的同一區域",
           "figure": true
         },
         {
@@ -171,8 +173,9 @@
             "語意分割",
             "醫學影像"
           ],
-          "image": "projects-img/ultrasound.svg",
-          "alt": "示意圖：超音波影像中標出臂神經叢區域"
+          "image": "projects-img/ultrasound-mask.jpg",
+          "alt": "README 圖：超音波影像與臂神經叢的分割遮罩",
+          "figure": true
         },
         {
           "repo": "Applied-Computer-Vision",
@@ -203,8 +206,9 @@
           "tags": [
             "NLP"
           ],
-          "image": "projects-img/yelp-nlp.svg",
-          "alt": "示意圖：Yelp 評論文字分析成正面、負面、中性"
+          "image": "projects-img/yelp-wordcloud.jpg",
+          "alt": "報告圖：Yelp 評論去除停用詞後的文字雲",
+          "figure": true
         },
         {
           "repo": "Robust-PCA",
@@ -213,8 +217,9 @@
           "tags": [
             "矩陣分解"
           ],
-          "image": "projects-img/robust-pca.svg",
-          "alt": "示意圖：觀測矩陣分解成低秩部分加稀疏部分"
+          "image": "projects-img/rpca-oct.jpg",
+          "alt": "報告圖：用 Robust PCA 去除 OCT 影像的雜訊與偽影，左為原圖、右為結果",
+          "figure": true
         },
         {
           "repo": "Image-Processing",
@@ -223,8 +228,9 @@
           "tags": [
             "影像處理"
           ],
-          "image": "projects-img/image-processing.svg",
-          "alt": "示意圖：像素影像經平均濾波與抖動處理"
+          "image": "projects-img/histogram-equalization.jpg",
+          "alt": "作業結果：灰階直方圖與直方圖等化後的分布",
+          "figure": true
         }
       ]
     },
