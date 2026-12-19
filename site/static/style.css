@@ -80,6 +80,8 @@ h1, h2, h3 { line-height: 1.3; margin: 0; }
 a.card:hover { border-color: var(--accent); text-decoration: none; }
 .thumb-ph { display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--bg); font-size: 32px; opacity: .6; }
 .card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--bg); }
+/* 作業結果圖（橫幅很寬或很高）整張顯示，不裁切；白底配合原圖 */
+.card img.figure { object-fit: contain; background: #fff; }
 .card .desc { font-size: 14px; color: var(--muted); }
 .card .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .card-links { display: flex; gap: 14px; font-size: 13px; margin-top: auto; }

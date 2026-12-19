@@ -23,6 +23,7 @@
       {%- set r = ([x for x in repos.repos if x.name == it.repo] | first) if it.repo else false %}
       {%- set url = it.url or (r.homepage if r else "") or (r.url if r else "") %}
     <div class="card">
+      {%- if it.image %}<img{% if it.figure is defined and it.figure %} class="figure"{% endif %} src="{{ get_url(path=it.image) }}" alt="{{ it.alt }}" loading="lazy" width="320" height="180">{% endif %}
       <strong><a href="{{ url }}">{{ it.title or it.repo }}</a></strong>
       <span class="desc">{% if it.desc %}{{ it.desc }}{% elif r %}{{ r.description }}{% endif %}</span>
       <span class="tags">{% for t in it.tags or [] %}<span class="tag">{{ t }}</span>{% endfor %}</span>
