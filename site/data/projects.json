@@ -17,7 +17,9 @@
           "tags": [
             "資料工程",
             "MLOps"
-          ]
+          ],
+          "image": "projects-img/data-platform.svg",
+          "alt": "示意圖：原始資料經過通用清洗、標註修正、客戶規則三段處理，每段輸出存成可比對的檔案"
         },
         {
           "title": "批次評估框架",
@@ -26,7 +28,9 @@
           "tags": [
             "模型評估",
             "檢索"
-          ]
+          ],
+          "image": "projects-img/eval-framework.svg",
+          "alt": "示意圖：模型版本乘資料集的矩陣，只有新模型那一列需要重算，其他用快取"
         },
         {
           "title": "即時事件偵測",
@@ -35,7 +39,9 @@
           "tags": [
             "電腦視覺",
             "Edge"
-          ]
+          ],
+          "image": "projects-img/edge-trigger.svg",
+          "alt": "示意圖：動態訊號隨時間變化，畫面真的改變時觸發，手經過時不觸發"
         },
         {
           "title": "線上錯誤回收",
@@ -43,7 +49,9 @@
           "desc": "用回報網頁加排程，把線上辨識錯誤分組派回標註流程，先排除不是模型造成的錯誤。",
           "tags": [
             "資料迴圈"
-          ]
+          ],
+          "image": "projects-img/error-loop.svg",
+          "alt": "示意圖：線上回報、排除誤報、分組派工、標註修正、重新訓練的迴圈"
         },
         {
           "title": "合成資料生成",
@@ -52,7 +60,9 @@
           "tags": [
             "合成資料",
             "電腦視覺"
-          ]
+          ],
+          "image": "projects-img/synthetic-data.svg",
+          "alt": "示意圖：把前景素材擺進背景的有效區域，產生訓練影像"
         }
       ]
     },
@@ -66,7 +76,9 @@
           "tags": [
             "Python",
             "ML"
-          ]
+          ],
+          "image": "projects-img/voice-classification.svg",
+          "alt": "示意圖：嗓音波形轉成頻譜特徵，再分類成病理類別"
         },
         {
           "repo": "Spread-Through-Air-Spaces-Segmentation",
@@ -74,7 +86,9 @@
           "desc": "2022 AI CUP 佳作：UNet＋EfficientNet、TTA，形態學後處理讓 Dice 提升 2%。",
           "tags": [
             "PyTorch"
-          ]
+          ],
+          "image": "projects-img/stas-segmentation.svg",
+          "alt": "示意圖：病理切片上標出 STAS 區域輪廓與分割遮罩"
         },
         {
           "repo": "Crop-Recognition",
@@ -83,7 +97,9 @@
           "tags": [
             "PyTorch",
             "影像分類"
-          ]
+          ],
+          "image": "projects-img/crop-recognition.svg",
+          "alt": "示意圖：多張作物影像經模型分類成作物類別"
         },
         {
           "title": "OMT 前處理的兩階段腦瘤分割（碩士論文）",
@@ -91,7 +107,9 @@
           "desc": "以最佳質量傳輸把 3D 影像映射到立方體，空間浪費減少 75%，兩階段預測提升 1–3% 準確度。",
           "tags": [
             "計算共形幾何"
-          ]
+          ],
+          "image": "projects-img/omt-thesis.svg",
+          "alt": "示意圖：3D 腦部影像經最佳質量傳輸映射到立方體再做分割"
         }
       ],
       "home": true
@@ -107,7 +125,9 @@
           "tags": [
             "PyTorch",
             "影像分類"
-          ]
+          ],
+          "image": "projects-img/birds.svg",
+          "alt": "示意圖：一張鳥類影像經模型輸出 200 種類別的機率"
         },
         {
           "repo": "Object-Detection",
@@ -116,7 +136,10 @@
           "tags": [
             "物件偵測",
             "YOLO"
-          ]
+          ],
+          "image": "projects-img/object-detection.jpg",
+          "alt": "作業結果：SVHN 門牌數字的標註框與模型預測框對照",
+          "figure": true
         },
         {
           "repo": "Instance-Segmentaion",
@@ -124,7 +147,10 @@
           "desc": "VRDL 作業：病理切片細胞核實例分割，使用 Detectron2。",
           "tags": [
             "實例分割"
-          ]
+          ],
+          "image": "projects-img/instance-segmentation.jpg",
+          "alt": "作業結果：病理切片上每個細胞核的實例分割遮罩",
+          "figure": true
         },
         {
           "repo": "Image-Super-Resolution",
@@ -132,7 +158,10 @@
           "desc": "VRDL 作業：3 倍影像超解析度，以 PSNR 評估，模型採用 DRLN。",
           "tags": [
             "超解析度"
-          ]
+          ],
+          "image": "projects-img/super-resolution.jpg",
+          "alt": "作業說明圖：縮小 3 倍的低解析度影像與原始高解析度影像對照",
+          "figure": true
         },
         {
           "repo": "Ultrasound_Nerve_Segmentation",
@@ -141,7 +170,9 @@
           "tags": [
             "語意分割",
             "醫學影像"
-          ]
+          ],
+          "image": "projects-img/ultrasound.svg",
+          "alt": "示意圖：超音波影像中標出臂神經叢區域"
         },
         {
           "repo": "Applied-Computer-Vision",
@@ -149,7 +180,10 @@
           "desc": "應用電腦視覺課程：SIFT 作業與期末小組報告。",
           "tags": [
             "電腦視覺"
-          ]
+          ],
+          "image": "projects-img/sift-matching.jpg",
+          "alt": "作業結果：用 SIFT 特徵點把餅乾盒在雜亂場景中配對出來",
+          "figure": true
         },
         {
           "repo": "DataMining",
@@ -157,7 +191,10 @@
           "desc": "資料探勘課程：資料清理與視覺化、決策樹、NLP、時間序列迴歸、PySpark 推薦系統。",
           "tags": [
             "機器學習"
-          ]
+          ],
+          "image": "projects-img/decision-tree.jpg",
+          "alt": "作業結果：決策樹視覺化（中間局部）",
+          "figure": true
         },
         {
           "repo": "Introduction-to-Data-Science",
@@ -165,7 +202,9 @@
           "desc": "資料科學導論：Yelp 評論的自然語言處理分析。",
           "tags": [
             "NLP"
-          ]
+          ],
+          "image": "projects-img/yelp-nlp.svg",
+          "alt": "示意圖：Yelp 評論文字分析成正面、負面、中性"
         },
         {
           "repo": "Robust-PCA",
@@ -173,7 +212,9 @@
           "desc": "Robust PCA 研究報告（PDF）。",
           "tags": [
             "矩陣分解"
-          ]
+          ],
+          "image": "projects-img/robust-pca.svg",
+          "alt": "示意圖：觀測矩陣分解成低秩部分加稀疏部分"
         },
         {
           "repo": "Image-Processing",
@@ -181,7 +222,9 @@
           "desc": "影像處理課程作業紀錄（MATLAB）。",
           "tags": [
             "影像處理"
-          ]
+          ],
+          "image": "projects-img/image-processing.svg",
+          "alt": "示意圖：像素影像經平均濾波與抖動處理"
         }
       ]
     },

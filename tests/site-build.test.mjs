@@ -147,6 +147,24 @@ test('home projects page shows only CV/ML/DL/AI groups: no games, no tools, no a
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test('every card on the home projects page has a picture served from this site', { skip: !hasZola }, () => {
+  const { dir, read, has } = buildCopy();
+  try {
+    const html = read('projects/index.html');
+    const cards = html.split('<div class="card">').slice(1);
+    assert.equal(cards.length, 19);
+    for (const c of cards) {
+      const title = (c.match(/<strong>(?:<a [^>]*>)?([^<]+)/) ?? [])[1];
+      const src = (c.match(/<img [^>]*src="([^"]+)"/) ?? [])[1];
+      assert.ok(src, `${title} 沒有圖`);
+      const path = new URL(src, 'http://localhost/').pathname;
+      assert.match(path, /^\/projects-img\//, `${title} 的圖要放在本站，不要外連`);
+      assert.ok(has(path.slice(1)), `${title} 的圖檔不存在：${path}`);
+      assert.match(c, /<img [^>]*alt="[^"]+"/, `${title} 的圖要有替代文字`);
+    }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('adding one markdown file under content/ adds a tab (no template change)', { skip: !hasZola }, () => {
   const { dir, read } = buildCopy((d) => writeFileSync(join(d, 'content/reading.md'),
     '+++\ntitle = "閱讀清單"\n[extra]\nicon = "📚"\nnav_weight = 25\n+++\n\n測試內容\n'));
