@@ -88,17 +88,6 @@ for k, (lab, w) in enumerate([('類別 1', 52), ('類別 2', 20), ('類別 3', 1
 b += text(160, 168, '2023 AI CUP 金牌 · 多模型整合 + SHAP 解釋', 10, GRAY)
 svg('voice-classification', b, '病理嗓音分類示意圖')
 
-# 7 STAS 分割：組織切片 + 分割輪廓
-b = text(160, 24, '病理切片中的 STAS 區域分割', 11, INK, weight='600')
-b += f'<rect x="30" y="38" width="120" height="110" rx="6" fill="#f3e3ee"/>'
-for _ in range(40):
-    x, y = rnd.uniform(36, 144), rnd.uniform(44, 142); b += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.uniform(2, 5):.1f}" fill="#b07aa8" opacity=".6"/>'
-blob = 'M70,70 C85,52 120,60 118,82 C126,102 100,122 82,112 C60,118 52,90 70,70 z'
-b += f'<path d="{blob}" fill="none" stroke="{RED}" stroke-width="2.2"/>' + arrow(160, 93, 186, 93)
-b += f'<rect x="196" y="38" width="100" height="110" rx="6" fill="#16202a"/><path d="{blob}" fill="#fff" transform="translate(150 0) scale(.92) translate(16 8)"/>'
-b += text(90, 166, '切片影像', 10, GRAY) + text(246, 166, '分割遮罩（UNet）', 10, GRAY)
-svg('stas-segmentation', b, '肺腺癌 STAS 分割示意圖')
-
 # 8 農作物影像辨識：作物縮圖 → 類別
 b = text(160, 24, '作物影像 → 作物類別', 11, INK, weight='600')
 cols = ['#6aa84f', '#93c47d', '#38761d', '#b6d7a8', '#e6b800', '#8fbc5a']
@@ -121,67 +110,4 @@ b += arrow(250, 96, 272, 96) + text(290, 100, '分割', 11, INK)
 b += text(66, 150, '原始影像', 10, GRAY) + text(200, 150, '空間浪費少 75%', 10, GRAY)
 svg('omt-thesis', b, '碩士論文 OMT 腦瘤分割示意圖')
 
-# 10 鳥類分類
-b = text(160, 24, '鳥類影像 → 200 種類別', 11, INK, weight='600')
-b += box(30, 40, 120, 110, fill='#fff', stroke=LINE)
-b += f'<path d="M60,110 C62,84 86,74 104,80 C112,70 124,70 128,78 L138,80 L128,84 C126,100 112,116 88,118 L70,128 L74,116 C66,116 60,114 60,110 z" fill="{BLUE}"/><circle cx="120" cy="78" r="2" fill="#fff"/><line x1="86" y1="118" x2="84" y2="134" stroke="{INK}"/><line x1="96" y1="117" x2="96" y2="134" stroke="{INK}"/>'
-b += arrow(160, 95, 184, 95)
-for k, (lab, w) in enumerate([('樹麻雀', 76), ('嘲鶇', 22), ('山雀', 12), ('⋯', 6)]):
-    b += f'<rect x="196" y="{66 + k * 18}" width="{w}" height="12" rx="2" fill="{ACC if k == 0 else BLUE2}"/>' + text(196 + w + 4, 76 + k * 18, lab, 9, GRAY, 'start')
-b += text(160, 170, 'VRDL 作業 · 深度學習影像分類', 10, GRAY)
-svg('birds', b, '鳥類影像分類示意圖')
-
-# 11 超音波神經分割
-b = text(160, 24, '超音波影像中的臂神經叢分割', 11, INK, weight='600')
-b += f'<path d="M90,40 L170,40 L230,150 L30,150 z" fill="#2b2f33"/>'
-for _ in range(120):
-    x, y = rnd.uniform(40, 220), rnd.uniform(46, 148)
-    if (y - 40) * 1.4 + 0 >= abs(x - 130) * 1.0 - 40: b += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.uniform(.6, 2.2):.1f}" fill="#9aa3ab" opacity="{rnd.uniform(.2, .7):.2f}"/>'
-b += f'<ellipse cx="132" cy="104" rx="26" ry="14" fill="{ACC}" opacity=".35" stroke="{ACC}" stroke-width="2"/>' + text(270, 100, '神經區域', 10, ACC) + f'<line x1="160" y1="102" x2="240" y2="98" stroke="{ACC}" stroke-dasharray="3 2"/>'
-b += text(160, 170, 'VRDL 期末專題 · Kaggle 資料集', 10, GRAY)
-svg('ultrasound', b, '超音波神經分割示意圖')
-
-# 12 Yelp NLP
-b = text(160, 24, 'Yelp 評論文字分析', 11, INK, weight='600')
-for k, stars in enumerate([5, 2, 4]):
-    y = 40 + k * 40
-    b += box(24, y, 150, 32, fill='#fff', stroke=LINE) + text(32, y + 13, '★' * stars + '☆' * (5 - stars), 10, ACC, 'start')
-    b += f'<rect x="32" y="{y + 19}" width="{rnd.randint(90, 130)}" height="4" rx="2" fill="{LINE}"/>'
-b += arrow(184, 96, 206, 96)
-for k, (lab, w, c) in enumerate([('正面', 64, BLUE), ('負面', 30, RED), ('中性', 18, GRAY)]):
-    b += f'<rect x="218" y="{72 + k * 18}" width="{w}" height="12" rx="2" fill="{c}" opacity=".8"/>' + text(218 + w + 4, 82 + k * 18, lab, 9, GRAY, 'start')
-b += text(160, 170, '資料科學導論 · NLP', 10, GRAY)
-svg('yelp-nlp', b, 'Yelp 評論 NLP 分析示意圖')
-
-# 13 Robust PCA：M = L + S
-b = text(160, 24, 'Robust PCA：資料 = 低秩 + 稀疏', 11, INK, weight='600')
-def grid(x0, kind):
-    out = ''
-    for i in range(6):
-        for j in range(6):
-            if kind == 'L': v = .25 + .6 * ((i + 1) * (j + 2) % 7) / 7; c = BLUE
-            elif kind == 'S': v = .9 if (i * 5 + j * 3) % 11 == 0 else 0; c = RED
-            else: v = .25 + .6 * ((i + 1) * (j + 2) % 7) / 7; c = BLUE
-            out += f'<rect x="{x0 + j * 12}" y="{52 + i * 12}" width="11" height="11" fill="{c}" opacity="{v:.2f}"/>'
-            if kind == 'M' and (i * 5 + j * 3) % 11 == 0: out += f'<rect x="{x0 + j * 12}" y="{52 + i * 12}" width="11" height="11" fill="{RED}" opacity=".9"/>'
-    return out
-b += f'<rect x="226" y="52" width="72" height="72" fill="#fff" stroke="{LINE}"/>' + grid(22, 'M') + text(108, 92, '=', 18) + grid(124, 'L') + text(210, 92, '+', 18) + grid(226, 'S')
-b += text(58, 140, '觀測資料', 10, GRAY) + text(160, 140, '低秩（背景）', 10, GRAY) + text(262, 140, '稀疏（異常）', 10, GRAY)
-svg('robust-pca', b, 'Robust PCA 示意圖')
-
-# 14 數位影像處理：像素 → 濾波核 → 結果
-b = text(160, 24, '像素運算、濾波與抖動', 11, INK, weight='600')
-for i in range(8):
-    for j in range(8):
-        v = int(255 * (0.5 + 0.5 * math.sin((i + j) / 3))); b += f'<rect x="{24 + j * 12}" y="{44 + i * 12}" width="12" height="12" fill="rgb({v},{v},{v})"/>'
-b += arrow(128, 92, 150, 92)
-for i in range(3):
-    for j in range(3): b += box(158 + j * 20, 62 + i * 20, 18, 18, fill='#fff', stroke=BLUE, r=2, sw=1) + text(167 + j * 20, 75 + i * 20, '1', 9, BLUE)
-b += text(188, 136, '1/9 平均濾波', 9, GRAY) + arrow(226, 92, 246, 92)
-for i in range(8):
-    for j in range(8):
-        v = 0.5 + 0.5 * math.sin((i + j) / 3); on = v > ((i * 3 + j * 5) % 8) / 8
-        b += f'<rect x="{252 + j * 6}" y="{68 + i * 6}" width="6" height="6" fill="{INK if on else "#fff"}"/>'
-b += text(276, 136, '抖動', 9, GRAY) + text(160, 170, '數位影像處理課程 · MATLAB', 10, GRAY)
-svg('image-processing', b, '數位影像處理示意圖')
 print('ok')
