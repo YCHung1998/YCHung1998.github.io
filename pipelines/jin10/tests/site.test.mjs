@@ -7,12 +7,12 @@ import { writeSiteFiles } from '../src/sinks/site.mjs';
 
 const sample = () => JSON.parse(readFileSync(new URL('../fixtures/sample-digest.json', import.meta.url), 'utf8'));
 
-test('writeSiteFiles writes data/news/<date>.json and a Zola page pointing at it', () => {
+test('writeSiteFiles writes data/news/<date>.json and a Zola page under content/archive/news/ pointing at it', () => {
   const root = mkdtempSync(join(tmpdir(), 'portal-site-'));
   try {
     const p = writeSiteFiles(sample(), root);
     assert.equal(p.data, join(root, 'data/news/2026-12-12.json'));
-    assert.equal(p.page, join(root, 'content/news/2026-12-12.md'));
+    assert.equal(p.page, join(root, 'content/archive/news/2026-12-12.md'));
     assert.equal(JSON.parse(readFileSync(p.data, 'utf8')).items.length, 3);
     const md = readFileSync(p.page, 'utf8');
     assert.match(md, /^\+\+\+\n/);

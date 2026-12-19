@@ -1,7 +1,7 @@
 # Zola 設定。部署在根網址，repo 是 YCHung1998/YCHung1998.github.io（2026-12-12 決定）。
 base_url = "https://ychung1998.github.io"
 title = "Eason Hung"
-description = "Eason Hung 的單一入口：關於我、每日財經、專案與作品"
+description = "Eason Hung 的個人網站：關於我、完整介紹"
 compile_sass = false
 build_search_index = false
 generate_feeds = false

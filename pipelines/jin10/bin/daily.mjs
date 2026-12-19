@@ -5,7 +5,7 @@
 //       抓時間範圍內的快訊 → work/<date>.candidates.json（給 agent 挑 Top 20 寫摘要）
 //   node bin/daily.mjs publish --digest work/<date>.digest.json [--out out/] [--site ../../site] [--notion-db <id>]
 //       驗證 digest → out/<date>.json、<date>.md、<date>.notion-payload.json（Notion 接通前不送出）
-//       加 --site <入口網站的 Zola 資料夾，也就是 repo 裡的 site/> 時，另外寫 data/news/<date>.json 與 content/news/<date>.md
+//       加 --site <入口網站的 Zola 資料夾，也就是 repo 裡的 site/> 時，另外寫 data/news/<date>.json 與 content/archive/news/<date>.md
 //   node bin/daily.mjs probe
 //       （接通金十時用）列出金十 MCP 的工具，並印出 list_flash 第一頁的欄位結構
 

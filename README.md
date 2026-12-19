@@ -6,7 +6,8 @@ https://ychung1998.github.io/ ，repo `YCHung1998/YCHung1998.github.io`（公開
 
 ```
 site/               入口網站（Zola 0.23 / Tera 2）→ /
-  content/            每個 .md ＝導覽列一個分頁（extra.icon / extra.nav_weight 決定圖示和順序；extra.href 可直接連到別的資料夾）
+  content/            每個 .md ＝首頁導覽列一個分頁（extra.icon / extra.nav_weight 決定圖示和順序；extra.href 可直接連到別的資料夾）
+    archive/          封存區 → /archive/：每日財經、專案與作品、系統狀態、舊版網站；有自己的導覽列，首頁不連過來
   templates/  static/
   data/               projects.json、sources.json 手動維護；news/、repos.json、games.json、status.json 由腳本產生
 portfolio/          完整介紹（原 profile 網站）→ /portfolio/
@@ -15,7 +16,7 @@ portfolio/          完整介紹（原 profile 網站）→ /portfolio/
   encrypted/private.html  /portfolio/private/ 的私人版（StatiCrypt 加密頁），也是私人段落原文唯一的備份
   private/            本機明文 blocks.json、暫存（整個資料夾被 .gitignore 排除；可隨時從加密頁還原）
 archive/2024/       2024 舊網站（去除個資後原樣封存）→ /archive/2024/
-pipelines/jin10/    每日金十財經管線 → 寫進 site/data/news/
+pipelines/jin10/    每日金十財經管線 → 寫進 site/data/news/ 與 site/content/archive/news/
 scripts/            build.mjs（組出整個網站）、sync-projects.mjs、health.mjs
 tests/              入口網站與整站建置測試；各子專案的測試在自己的 tests/
 .github/workflows/  deploy（推 main 就部署）、health（每天 08:45）、daily-news（待接通）
@@ -34,14 +35,14 @@ npm run health            # 健康檢查 → site/data/status.json（有問題�
 
 ## 新增分頁
 
-網站左下角「＋ 新增分頁」會開 GitHub 編輯器並預填範本；或在 `site/content/` 新增：
+網站左下角「＋ 新增分頁」會開 GitHub 編輯器並預填範本；或在 `site/content/` 新增（出現在首頁導覽列）。要放進封存區，就放在 `site/content/archive/`：
 
 ```toml
 +++
 title = "閱讀清單"
 [extra]
 icon = "📚"
-nav_weight = 25   # 0 關於我、5 完整介紹、10 每日財經、30 專案、40 系統狀態、90 舊版網站
+nav_weight = 25   # 首頁：0 關於我、5 完整介紹；封存區：0 封存、10 每日財經、30 專案、40 系統狀態、90 舊版網站
 +++
 ```
 
