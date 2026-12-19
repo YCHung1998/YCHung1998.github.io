@@ -2,5 +2,5 @@
 {% block content %}
 {%- set d = load_data(path=page.extra.digest) %}
 {{<news_digest d />}}
-<p><a href="{{ get_url(path='@/news/_index.md') }}">← 回到今天</a></p>
+<p><a href="{{ get_url(path='@/archive/news/_index.md') }}">← 回到今天</a></p>
 {% endblock %}

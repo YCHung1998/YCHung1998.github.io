@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name 'portal-bot'
           git config user.email 'portal-bot@users.noreply.github.com'
-          git add site/data/news site/content/news && git commit -m "news: $(TZ=Asia/Taipei date +%F) 每日財經" && git push
+          git add site/data/news site/content/archive/news && git commit -m "news: $(TZ=Asia/Taipei date +%F) 每日財經" && git push
       - name: 失敗就開 issue
         if: failure()
         env: { GH_TOKEN: '${{ github.token }}' }

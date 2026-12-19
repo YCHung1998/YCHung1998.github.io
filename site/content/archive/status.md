@@ -1,6 +1,7 @@
 +++
 title = "系統狀態"
 template = "status.html"
+aliases = ["/status/"]
 [extra]
 icon = "🕒"
 nav_weight = 40

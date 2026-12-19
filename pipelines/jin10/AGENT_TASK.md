@@ -27,7 +27,7 @@
    node pipelines/jin10/bin/daily.mjs publish --digest pipelines/jin10/work/<今天>.digest.json --out pipelines/jin10/out/ --site site
    ```
    驗證不通過（句數、簡體字、時間範圍、rank）時會列出錯誤，請修正 digest 後重跑，直到通過。
-   產出 `out/<今天>.md`、`.json`、`.notion-payload.json`，並寫進網站：`site/data/news/<今天>.json`（唯一資料來源）、`site/content/news/<今天>.md`。
+   產出 `out/<今天>.md`、`.json`、`.notion-payload.json`，並寫進網站：`site/data/news/<今天>.json`（唯一資料來源）、`site/content/archive/news/<今天>.md`。
 
 4. **寫進 Notion**（⏸ 接通後才做）：依 `out/<今天>.notion-payload.json`，用 Notion 連接器在「每日財經快訊」資料庫建立一頁（欄位見 `notion/database-schema.json`）。接通前跳過這一步，只保留檔案。
 

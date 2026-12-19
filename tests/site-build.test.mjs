@@ -21,11 +21,13 @@ function buildCopy(mutate = () => {}) {
 
 // 測試用的假摘要放在 tests/fixtures/news，不放進正式 content/，避免上線時出現【測試】資料。
 const withSampleNews = (d) => {
-  cpSync(join(root, 'tests/fixtures/news/2026-12-12.md'), join(d, 'content/news/2026-12-12.md'));
+  cpSync(join(root, 'tests/fixtures/news/2026-12-12.md'), join(d, 'content/archive/news/2026-12-12.md'));
   cpSync(join(root, 'tests/fixtures/news/2026-12-12.json'), join(d, 'data/news/2026-12-12.json'));
 };
 
-const TABS = ['關於我', '完整介紹', '每日財經', '專案與作品', '系統狀態', '舊版網站'];
+// 2026-12-19 Eason：首頁只留「關於我」「完整介紹」給別人認識自己；其他分頁是自己的封存，放在 /archive/，首頁不連過去。
+const TABS = ['關於我', '完整介紹'];
+const ARCHIVE_TABS = ['封存', '每日財經', '專案與作品', '系統狀態', '舊版網站'];
 // 個資檢查：repo 是公開的，所以這裡只寫「格式」，不寫真正的號碼或名字。
 // 特定字串（例如中文名）放在 tests/private-strings.local.txt，一行一個，已被 .gitignore 排除，只在本機多檢查。
 const PRIVATE_PATTERNS = [/09\d{2}[-\s]?\d{3}[-\s]?\d{3}/, /\+886/, /[\w.+-]+@[\w-]+\.[\w.-]+/, /GPA/, /CV(_old)?\.pdf/];
@@ -36,11 +38,33 @@ const htmlFiles = (dir) => readdirSync(dir, { recursive: true }).filter((f) => f
 
 const navLabels = (html) => [...html.matchAll(/<a class="nav-item[^"]*"[^>]*>[\s\S]*?<span class="nav-label">([^<]+)<\/span>/g)].map((m) => m[1]);
 
-test('site builds; nav lists the 6 tabs in order on every page', { skip: !hasZola }, () => {
+test('home nav has only 關於我 and 完整介紹, with no link into /archive/', { skip: !hasZola }, () => {
   const { dir, read } = buildCopy();
   try {
-    for (const page of ['index.html', 'news/index.html', 'projects/index.html', 'status/index.html', 'archive/index.html']) {
-      assert.deepEqual(navLabels(read(page)), TABS, page);
+    const home = read('index.html');
+    assert.deepEqual(navLabels(home), TABS);
+    const hrefs = [...home.matchAll(/href="([^"]+)"/g)].map((m) => new URL(m[1], 'http://localhost/').pathname);
+    assert.deepEqual(hrefs.filter((h) => h.startsWith('/archive')), [], '首頁不應連到封存區');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('archive pages live under /archive/ and share their own nav', { skip: !hasZola }, () => {
+  const { dir, read } = buildCopy();
+  try {
+    for (const page of ['archive/index.html', 'archive/news/index.html', 'archive/projects/index.html', 'archive/status/index.html']) {
+      assert.deepEqual(navLabels(read(page)), ARCHIVE_TABS, page);
+    }
+    const active = (html) => [...html.matchAll(/<a class="nav-item active"[^>]*>[\s\S]*?<span class="nav-label">([^<]+)<\/span>/g)].map((m) => m[1]);
+    assert.deepEqual(active(read('archive/projects/index.html')), ['專案與作品'], '只有目前分頁是 active');
+    assert.deepEqual(active(read('archive/index.html')), ['封存']);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('old tab URLs redirect to their new place under /archive/', { skip: !hasZola }, () => {
+  const { dir, read } = buildCopy();
+  try {
+    for (const [from, to] of [['news', 'archive/news'], ['projects', 'archive/projects'], ['status', 'archive/status']]) {
+      assert.match(read(`${from}/index.html`), new RegExp(`http-equiv="refresh" content="0; url=http://localhost/${to}/"`), from);
     }
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
@@ -62,7 +86,7 @@ test('no generated HTML page (archive included) contains private info', { skip: 
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('archive tab links to the 2024 site, which is served without the CV files', { skip: !hasZola }, () => {
+test('archive hub links to the 2024 site, which is served without the CV files', { skip: !hasZola }, () => {
   const { dir, read, has } = buildCopy();
   try {
     const hrefs = [...read('archive/index.html').matchAll(/href="([^"]+)"/g)].map((m) => new URL(m[1], 'http://localhost/archive/').pathname);
@@ -82,26 +106,27 @@ test('archive tab links to the 2024 site, which is served without the CV files',
 test('with no digest yet, the news page builds and says so', { skip: !hasZola }, () => {
   const { dir, read } = buildCopy();
   try {
-    assert.ok(read('news/index.html').includes('還沒有任何摘要'));
+    assert.ok(read('archive/news/index.html').includes('還沒有任何摘要'));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('news page renders ranked items, category chips, freshness and attribution', { skip: !hasZola }, () => {
   const { dir, read } = buildCopy(withSampleNews);
   try {
-    const html = read('news/index.html');
+    const html = read('archive/news/index.html');
     assert.equal((html.match(/class="news-item"/g) ?? []).length, 3);
     for (const c of ['央行', '總經數據', '美股']) assert.ok(html.includes(`data-filter="${c}"`), c);
     assert.match(html, /<time class="ago" datetime="2026-12-12T00:10:00/);
     assert.ok(html.includes('資料來源：金十數據'));
-    assert.ok(read('news/2026-12-12/index.html').includes('news-item'));
+    assert.ok(read('archive/news/2026-12-12/index.html').includes('news-item'));
+    assert.ok(read('archive/news/2026-12-12/index.html').includes('href="http://localhost/archive/news/"'), '回到今天要連到新位置');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('projects page shows chosen groups and games, never hidden repos', { skip: !hasZola }, () => {
   const { dir, read } = buildCopy();
   try {
-    const html = read('projects/index.html');
+    const html = read('archive/projects/index.html');
     for (const s of ['🛠 工具', '🔬 研究與競賽', '🎮 遊戲', 'newsticker', '五子棋']) assert.ok(html.includes(s), s);
     for (const s of ['langchain', 'claw-code', 'Coursera']) assert.ok(!html.includes(s), `不應出現：${s}`);
   } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -111,7 +136,7 @@ test('adding one markdown file under content/ adds a tab (no template change)', 
   const { dir, read } = buildCopy((d) => writeFileSync(join(d, 'content/reading.md'),
     '+++\ntitle = "閱讀清單"\n[extra]\nicon = "📚"\nnav_weight = 25\n+++\n\n測試內容\n'));
   try {
-    assert.deepEqual(navLabels(read('index.html')), ['關於我', '完整介紹', '每日財經', '閱讀清單', '專案與作品', '系統狀態', '舊版網站']);
+    assert.deepEqual(navLabels(read('index.html')), ['關於我', '完整介紹', '閱讀清單']);
     assert.ok(read('reading/index.html').includes('測試內容'));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
@@ -119,9 +144,10 @@ test('adding one markdown file under content/ adds a tab (no template change)', 
 test('every page has an edit link and the nav has an "add page" link to GitHub', { skip: !hasZola }, () => {
   const { dir, read } = buildCopy();
   try {
-    const html = read('projects/index.html');
-    assert.match(html, /href="https:\/\/github\.com\/[^"]+\/edit\/main\/content\/projects\.md"/);
-    assert.match(html, /href="https:\/\/github\.com\/[^"]+\/new\/main\/content\?filename=/);
+    // 內容在 repo 的 site/content/ 底下（2026-12-12 整合成一個 repo 後），連結要指到那裡，不然 GitHub 回 404。
+    const html = read('archive/projects/index.html');
+    assert.match(html, /href="https:\/\/github\.com\/[^"]+\/edit\/main\/site\/content\/archive\/projects\.md"/);
+    assert.match(html, /href="https:\/\/github\.com\/[^"]+\/new\/main\/site\/content\?filename=/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
