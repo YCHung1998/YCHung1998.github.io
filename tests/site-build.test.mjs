@@ -26,7 +26,8 @@ const withSampleNews = (d) => {
 };
 
 // 2026-12-19 Eason：首頁只留「關於我」「完整介紹」給別人認識自己；其他分頁是自己的封存，放在 /archive/，首頁不連過去。
-const TABS = ['關於我', '完整介紹'];
+// 2026-12-19 同一天：首頁加回「專案」，只放 CV／機器學習／深度學習／AI，不放遊戲。
+const TABS = ['關於我', '完整介紹', '專案'];
 const ARCHIVE_TABS = ['封存', '每日財經', '專案與作品', '系統狀態', '舊版網站'];
 // 個資檢查：repo 是公開的，所以這裡只寫「格式」，不寫真正的號碼或名字。
 // 特定字串（例如中文名）放在 tests/private-strings.local.txt，一行一個，已被 .gitignore 排除，只在本機多檢查。
@@ -38,7 +39,7 @@ const htmlFiles = (dir) => readdirSync(dir, { recursive: true }).filter((f) => f
 
 const navLabels = (html) => [...html.matchAll(/<a class="nav-item[^"]*"[^>]*>[\s\S]*?<span class="nav-label">([^<]+)<\/span>/g)].map((m) => m[1]);
 
-test('home nav has only 關於我 and 完整介紹, with no link into /archive/', { skip: !hasZola }, () => {
+test('home nav has only 關於我, 完整介紹 and 專案, with no link into /archive/', { skip: !hasZola }, () => {
   const { dir, read } = buildCopy();
   try {
     const home = read('index.html');
@@ -63,7 +64,7 @@ test('archive pages live under /archive/ and share their own nav', { skip: !hasZ
 test('old tab URLs redirect to their new place under /archive/', { skip: !hasZola }, () => {
   const { dir, read } = buildCopy();
   try {
-    for (const [from, to] of [['news', 'archive/news'], ['projects', 'archive/projects'], ['status', 'archive/status']]) {
+    for (const [from, to] of [['news', 'archive/news'], ['status', 'archive/status']]) {
       assert.match(read(`${from}/index.html`), new RegExp(`http-equiv="refresh" content="0; url=http://localhost/${to}/"`), from);
     }
   } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -123,12 +124,26 @@ test('news page renders ranked items, category chips, freshness and attribution'
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('projects page shows chosen groups and games, never hidden repos', { skip: !hasZola }, () => {
+test('archive projects page shows every group, games included, never hidden repos', { skip: !hasZola }, () => {
   const { dir, read } = buildCopy();
   try {
     const html = read('archive/projects/index.html');
-    for (const s of ['🛠 工具', '🔬 研究與競賽', '🎮 遊戲', 'newsticker', '五子棋']) assert.ok(html.includes(s), s);
+    for (const s of ['🛠 工具', '🔬 競賽與研究', '🎮 遊戲', 'newsticker', '五子棋', '💼 工作專案', '📚 課程作業']) assert.ok(html.includes(s), s);
     for (const s of ['langchain', 'claw-code', 'Coursera']) assert.ok(!html.includes(s), `不應出現：${s}`);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('home projects page shows only CV/ML/DL/AI groups: no games, no tools, no archive links', { skip: !hasZola }, () => {
+  const { dir, read } = buildCopy();
+  try {
+    const html = read('projects/index.html');
+    assert.deepEqual(navLabels(html), TABS);
+    const groups = [...html.matchAll(/<h2 class="group-title">([^<]+)<\/h2>/g)].map((m) => m[1]);
+    assert.deepEqual(groups, ['💼 工作專案', '🔬 競賽與研究', '📚 課程作業']);
+    for (const s of ['訓練資料平台', '即時事件偵測', 'AI CUP', 'Crop-Recognition', 'Birds_Classification', 'Ultrasound_Nerve_Segmentation']) assert.ok(html.includes(s), s);
+    for (const s of ['🎮', '五子棋', 'game-portal', 'newsticker', 'sudoku', 'score-tool', 'langchain']) assert.ok(!html.includes(s), `不應出現：${s}`);
+    const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => new URL(m[1], 'http://localhost/').pathname);
+    assert.deepEqual(hrefs.filter((h) => h.startsWith('/archive')), [], '首頁的專案頁不應連到封存區');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
@@ -136,7 +151,7 @@ test('adding one markdown file under content/ adds a tab (no template change)', 
   const { dir, read } = buildCopy((d) => writeFileSync(join(d, 'content/reading.md'),
     '+++\ntitle = "閱讀清單"\n[extra]\nicon = "📚"\nnav_weight = 25\n+++\n\n測試內容\n'));
   try {
-    assert.deepEqual(navLabels(read('index.html')), ['關於我', '完整介紹', '閱讀清單']);
+    assert.deepEqual(navLabels(read('index.html')), ['關於我', '完整介紹', '專案', '閱讀清單']);
     assert.ok(read('reading/index.html').includes('測試內容'));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
