@@ -1,10 +1,190 @@
 {
-  "_說明": "專案頁設定。groups＝要展示的分組；elsewhere＝在網站別處展示；hidden＝刻意不展示（不會出現在網站上，只用來控管）。新開的 repo 三邊都不在時，系統狀態頁會提醒分類。",
+  "_說明": "專案頁設定。groups＝要展示的分組（home: true 的分組也出現在首頁「專案」頁，只放 CV／機器學習／深度學習／AI；其他只在封存區的專案與作品頁）；elsewhere＝在網站別處展示；hidden＝刻意不展示（不會出現在網站上，只用來控管）。新開的 repo 三邊都不在時，系統狀態頁會提醒分類。",
   "owner": "YCHung1998",
   "pagesBase": "https://ychung1998.github.io/",
   "gamesJson": "https://raw.githubusercontent.com/YCHung1998/game-portal/main/games.json",
   "gamesThumbBase": "https://ychung1998.github.io/game-portal/",
   "groups": [
+    {
+      "name": "💼 工作專案",
+      "home": true,
+      "note": "摘要；完整的判斷與取捨在完整介紹",
+      "items": [
+        {
+          "title": "訓練資料平台",
+          "url": "https://ychung1998.github.io/portfolio/#projects",
+          "desc": "同一份資料由不同人整理結果就不同：先定資料契約，把通用規則和客戶特例拆開，每一步留下可比對的中間產物。約 30 家客戶、6 種以上業態共用同一條可追溯的管線。",
+          "tags": [
+            "資料工程",
+            "MLOps"
+          ]
+        },
+        {
+          "title": "批次評估框架",
+          "url": "https://ychung1998.github.io/portfolio/#projects",
+          "desc": "一份設定比較多個模型版本 × 多個資料集；把辨識流程拆成可快取的段落，換模型或資料只重算受影響的部分。",
+          "tags": [
+            "模型評估",
+            "檢索"
+          ]
+        },
+        {
+          "title": "即時事件偵測",
+          "url": "https://ychung1998.github.io/portfolio/#projects",
+          "desc": "在算力有限的邊緣裝置上偵測有效操作：便宜的動態偵測每幀跑，偵測模型的中間特徵只在狀態切換時比對，觸發決策 precision 與 recall 90.24%。",
+          "tags": [
+            "電腦視覺",
+            "Edge"
+          ]
+        },
+        {
+          "title": "線上錯誤回收",
+          "url": "https://ychung1998.github.io/portfolio/#projects",
+          "desc": "用回報網頁加排程，把線上辨識錯誤分組派回標註流程，先排除不是模型造成的錯誤。",
+          "tags": [
+            "資料迴圈"
+          ]
+        },
+        {
+          "title": "合成資料生成",
+          "url": "https://ychung1998.github.io/portfolio/#projects",
+          "desc": "修正拼貼擺放與素材規格，避免模型學到假特徵；支援透明前景、朝向對齊與隔間類商品。",
+          "tags": [
+            "合成資料",
+            "電腦視覺"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "🔬 競賽與研究",
+      "items": [
+        {
+          "repo": "Audio_Classification",
+          "title": "多模態病理嗓音分類",
+          "desc": "2023 AI CUP 金牌（1/371）：FFT 特徵＋wavLM／wav2vec 遷移，多模型整合並用 SHAP 解釋。",
+          "tags": [
+            "Python",
+            "ML"
+          ]
+        },
+        {
+          "repo": "Spread-Through-Air-Spaces-Segmentation",
+          "title": "肺腺癌 STAS 輪廓分割",
+          "desc": "2022 AI CUP 佳作：UNet＋EfficientNet、TTA，形態學後處理讓 Dice 提升 2%。",
+          "tags": [
+            "PyTorch"
+          ]
+        },
+        {
+          "repo": "Crop-Recognition",
+          "title": "農作物影像辨識",
+          "desc": "2022 AI CUP 秋季賽：作物影像分類，多模型整合，Private 排名第 8。",
+          "tags": [
+            "PyTorch",
+            "影像分類"
+          ]
+        },
+        {
+          "title": "OMT 前處理的兩階段腦瘤分割（碩士論文）",
+          "url": "https://hdl.handle.net/11296/jcgy7s",
+          "desc": "以最佳質量傳輸把 3D 影像映射到立方體，空間浪費減少 75%，兩階段預測提升 1–3% 準確度。",
+          "tags": [
+            "計算共形幾何"
+          ]
+        }
+      ],
+      "home": true
+    },
+    {
+      "name": "📚 課程作業",
+      "home": true,
+      "items": [
+        {
+          "repo": "Birds_Classification",
+          "title": "鳥類影像分類",
+          "desc": "視覺辨識深度學習（VRDL）作業：200 種鳥類影像分類。",
+          "tags": [
+            "PyTorch",
+            "影像分類"
+          ]
+        },
+        {
+          "repo": "Object-Detection",
+          "title": "街景門牌數字偵測",
+          "desc": "VRDL 作業：SVHN 街景門牌數字偵測，使用 YOLOv5。",
+          "tags": [
+            "物件偵測",
+            "YOLO"
+          ]
+        },
+        {
+          "repo": "Instance-Segmentaion",
+          "title": "細胞核實例分割",
+          "desc": "VRDL 作業：病理切片細胞核實例分割，使用 Detectron2。",
+          "tags": [
+            "實例分割"
+          ]
+        },
+        {
+          "repo": "Image-Super-Resolution",
+          "title": "影像超解析度",
+          "desc": "VRDL 作業：3 倍影像超解析度，以 PSNR 評估，模型採用 DRLN。",
+          "tags": [
+            "超解析度"
+          ]
+        },
+        {
+          "repo": "Ultrasound_Nerve_Segmentation",
+          "title": "超音波神經分割",
+          "desc": "VRDL 期末專題：超音波影像中臂神經叢的語意分割（Kaggle 資料集）。",
+          "tags": [
+            "語意分割",
+            "醫學影像"
+          ]
+        },
+        {
+          "repo": "Applied-Computer-Vision",
+          "title": "應用電腦視覺",
+          "desc": "應用電腦視覺課程：SIFT 作業與期末小組報告。",
+          "tags": [
+            "電腦視覺"
+          ]
+        },
+        {
+          "repo": "DataMining",
+          "title": "資料探勘",
+          "desc": "資料探勘課程：資料清理與視覺化、決策樹、NLP、時間序列迴歸、PySpark 推薦系統。",
+          "tags": [
+            "機器學習"
+          ]
+        },
+        {
+          "repo": "Introduction-to-Data-Science",
+          "title": "Yelp 評論 NLP 分析",
+          "desc": "資料科學導論：Yelp 評論的自然語言處理分析。",
+          "tags": [
+            "NLP"
+          ]
+        },
+        {
+          "repo": "Robust-PCA",
+          "title": "Robust PCA",
+          "desc": "Robust PCA 研究報告（PDF）。",
+          "tags": [
+            "矩陣分解"
+          ]
+        },
+        {
+          "repo": "Image-Processing",
+          "title": "數位影像處理",
+          "desc": "影像處理課程作業紀錄（MATLAB）。",
+          "tags": [
+            "影像處理"
+          ]
+        }
+      ]
+    },
     {
       "name": "🎮 遊戲",
       "source": "games",
@@ -13,28 +193,61 @@
     {
       "name": "🛠 工具",
       "items": [
-        { "repo": "newsticker", "desc": "macOS 浮動財經新聞跑馬燈，Swift 介面搭配 Rust 輔助程式。", "tags": ["Swift", "Rust"] },
-        { "repo": "rex-files-sidecar", "desc": "Rex 終端機的檔案側欄外掛（Lua＋yazi），一個快捷鍵開關。", "tags": ["Lua"] },
-        { "repo": "score-tool", "desc": "比賽計分工具：管理選手名單與計分，直接在瀏覽器使用。", "tags": ["網頁"] },
-        { "repo": "sudoku-mvp", "desc": "網頁數獨 MVP，也是自動化 issue 修復流程的試驗場。", "tags": ["網頁"] }
-      ]
-    },
-    {
-      "name": "🔬 研究與競賽",
-      "items": [
-        { "repo": "Audio_Classification", "title": "多模態病理嗓音分類", "desc": "2023 AI CUP 金牌（1/371）：FFT 特徵＋wavLM／wav2vec 遷移，多模型整合並用 SHAP 解釋。", "tags": ["Python", "ML"] },
-        { "repo": "Spread-Through-Air-Spaces-Segmentation", "title": "肺腺癌 STAS 輪廓分割", "desc": "2022 AI CUP 佳作：UNet＋EfficientNet、TTA，形態學後處理讓 Dice 提升 2%。", "tags": ["PyTorch"] },
-        { "title": "OMT 前處理的兩階段腦瘤分割（碩士論文）", "url": "https://hdl.handle.net/11296/jcgy7s", "desc": "以最佳質量傳輸把 3D 影像映射到立方體，空間浪費減少 75%，兩階段預測提升 1–3% 準確度。", "tags": ["計算共形幾何"] }
+        {
+          "repo": "newsticker",
+          "desc": "macOS 浮動財經新聞跑馬燈，Swift 介面搭配 Rust 輔助程式。",
+          "tags": [
+            "Swift",
+            "Rust"
+          ]
+        },
+        {
+          "repo": "rex-files-sidecar",
+          "desc": "Rex 終端機的檔案側欄外掛（Lua＋yazi），一個快捷鍵開關。",
+          "tags": [
+            "Lua"
+          ]
+        },
+        {
+          "repo": "score-tool",
+          "desc": "比賽計分工具：管理選手名單與計分，直接在瀏覽器使用。",
+          "tags": [
+            "網頁"
+          ]
+        },
+        {
+          "repo": "sudoku-mvp",
+          "desc": "網頁數獨 MVP，也是自動化 issue 修復流程的試驗場。",
+          "tags": [
+            "網頁"
+          ]
+        }
       ]
     }
   ],
-  "elsewhere": ["portfolio", "game-portal", "solve24-game", "YCHung1998.github.io"],
+  "elsewhere": [
+    "portfolio",
+    "game-portal",
+    "solve24-game",
+    "YCHung1998.github.io"
+  ],
   "hidden": [
-    "tong-funding", "funding-analysis", "explus", "Vedanta", "mcp-server", "mood-web-clean", "backend-training",
-    "vercel-python-app", "Line-bot-crawl", "crawl", "streamlit-cheat-sheet", "Object-Detection", "furever",
-    "dockerfile-record", "Crop-Recognition", "DataMining", "Applied-Computer-Vision", "Ultrasound_Nerve_Segmentation",
-    "Introduction-to-Data-Science", "Robust-PCA", "Image-Super-Resolution", "Instance-Segmentaion", "Birds_Classification",
-    "Image-Processing", "Coursera",
-    "langchain", "claw-code", "gemini-cli"
+    "tong-funding",
+    "funding-analysis",
+    "explus",
+    "Vedanta",
+    "mcp-server",
+    "mood-web-clean",
+    "backend-training",
+    "vercel-python-app",
+    "Line-bot-crawl",
+    "crawl",
+    "streamlit-cheat-sheet",
+    "furever",
+    "dockerfile-record",
+    "Coursera",
+    "langchain",
+    "claw-code",
+    "gemini-cli"
   ]
 }

@@ -4,7 +4,9 @@
 {%- set cfg = load_data(path="data/projects.json") %}
 {%- set repos = load_data(path="data/repos.json") %}
 {%- set games = load_data(path="data/games.json") %}
-{%- for g in cfg.groups %}
+{#- extra.home_only：首頁的「專案」頁只列 home: true 的分組（CV／ML／DL／AI，不含遊戲與工具）；封存區的頁面列全部。 #}
+{%- if page.extra.home_only is defined and page.extra.home_only %}{% set groups = [g for g in cfg.groups if g.home is defined and g.home] %}{% else %}{% set groups = cfg.groups %}{% endif %}
+{%- for g in groups %}
 <h2 class="group-title">{{ g.name }}</h2>
 <div class="cards">
   {%- if g.source == "games" %}

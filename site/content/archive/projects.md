@@ -1,7 +1,6 @@
 +++
 title = "專案與作品"
 template = "projects.html"
-aliases = ["/projects/"]
 [extra]
 icon = "🧩"
 nav_weight = 30
