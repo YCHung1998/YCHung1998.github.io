@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-22T07:02:01.110Z",
+  "checkedAt": "2026-12-22T09:13:39.864Z",
   "sources": [
     {
       "key": "news",
@@ -13,7 +13,7 @@
       "key": "games",
       "label": "🎮 遊戲清單",
       "expected": "每天同步",
-      "lastSuccess": "2026-12-22T07:01:59.674Z",
+      "lastSuccess": "2026-12-22T09:13:38.799Z",
       "state": "ok",
       "note": ""
     },
@@ -21,12 +21,10 @@
       "key": "repos",
       "label": "🗂 repo 分類",
       "expected": "每天同步",
-      "lastSuccess": "2026-12-22T07:01:59.674Z",
-      "state": "warn",
-      "note": "2 個新 repo 尚未分類：rex-dev-extensions、etf-premium-alert-bot"
+      "lastSuccess": "2026-12-22T09:13:38.799Z",
+      "state": "ok",
+      "note": ""
     }
   ],
-  "problems": [
-    "🗂 repo 分類：2 個新 repo 尚未分類：rex-dev-extensions、etf-premium-alert-bot"
-  ]
+  "problems": []
 }
