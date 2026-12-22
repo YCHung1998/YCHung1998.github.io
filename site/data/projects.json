@@ -297,6 +297,8 @@
     "Coursera",
     "langchain",
     "claw-code",
-    "gemini-cli"
+    "gemini-cli",
+    "rex-dev-extensions",
+    "etf-premium-alert-bot"
   ]
 }
