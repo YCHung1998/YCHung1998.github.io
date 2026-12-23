@@ -1,25 +1,36 @@
 {
-  "fetchedAt": "2026-12-22T09:13:38.799Z",
-  "unclassified": [],
+  "fetchedAt": "2026-12-23T06:33:00.698Z",
+  "unclassified": [
+    "mac-setup"
+  ],
   "missing": [],
   "repos": [
-    {
-      "name": "YCHung1998.github.io",
-      "description": "Eason Hung 的單一入口網站：關於我、每日財經、專案與作品（Zola + GitHub Pages）",
-      "url": "https://github.com/YCHung1998/YCHung1998.github.io",
-      "homepage": "https://ychung1998.github.io/",
-      "language": "JavaScript",
-      "pushedAt": "2026-12-22T09:11:54Z",
-      "fork": false
-    },
     {
       "name": "rex-dev-extensions",
       "description": "",
       "url": "https://github.com/YCHung1998/rex-dev-extensions",
       "homepage": "",
       "language": "",
-      "pushedAt": "2026-12-17T08:30:50Z",
+      "pushedAt": "2026-12-22T17:05:04Z",
       "fork": true
+    },
+    {
+      "name": "YCHung1998.github.io",
+      "description": "Eason Hung 的單一入口網站：關於我、每日財經、專案與作品（Zola + GitHub Pages）",
+      "url": "https://github.com/YCHung1998/YCHung1998.github.io",
+      "homepage": "https://ychung1998.github.io/",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-22T09:13:41Z",
+      "fork": false
+    },
+    {
+      "name": "mac-setup",
+      "description": "MacBook 工具、插件與 MCP 清單（含版本），用於快速重建新 Mac",
+      "url": "https://github.com/YCHung1998/mac-setup",
+      "homepage": "",
+      "language": "Shell",
+      "pushedAt": "2026-12-22T04:04:45Z",
+      "fork": false
     },
     {
       "name": "etf-premium-alert-bot",
