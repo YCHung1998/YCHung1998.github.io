@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-25T06:58:11.089Z",
+  "checkedAt": "2026-12-26T06:40:00.438Z",
   "sources": [
     {
       "key": "news",
@@ -13,7 +13,7 @@
       "key": "games",
       "label": "🎮 遊戲清單",
       "expected": "每天同步",
-      "lastSuccess": "2026-12-25T06:58:09.762Z",
+      "lastSuccess": "2026-12-26T06:39:58.688Z",
       "state": "ok",
       "note": ""
     },
@@ -21,7 +21,7 @@
       "key": "repos",
       "label": "🗂 repo 分類",
       "expected": "每天同步",
-      "lastSuccess": "2026-12-25T06:58:09.762Z",
+      "lastSuccess": "2026-12-26T06:39:58.688Z",
       "state": "warn",
       "note": "1 個新 repo 尚未分類：mac-setup"
     }
